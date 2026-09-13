@@ -1,0 +1,5413 @@
+{
+  "version": "1.0",
+  "sections": [
+    [
+      "Product identity",
+      7
+    ],
+    [
+      "Accounting scope",
+      20
+    ],
+    [
+      "Transaction integrity",
+      37
+    ],
+    [
+      "Statements and FX",
+      55
+    ],
+    [
+      "Investments and assets",
+      75
+    ],
+    [
+      "Debt",
+      100
+    ],
+    [
+      "Planning",
+      125
+    ],
+    [
+      "Import and portability",
+      150
+    ],
+    [
+      "Architecture",
+      175
+    ],
+    [
+      "Schema",
+      200
+    ],
+    [
+      "Consistency and sync",
+      225
+    ],
+    [
+      "Privacy",
+      250
+    ],
+    [
+      "Navigation",
+      275
+    ],
+    [
+      "Design system",
+      300
+    ],
+    [
+      "Onboarding",
+      325
+    ],
+    [
+      "Stress cases",
+      350
+    ],
+    [
+      "Testing",
+      375
+    ],
+    [
+      "Performance",
+      400
+    ],
+    [
+      "Release scope",
+      425
+    ],
+    [
+      "Engineering practice",
+      450
+    ],
+    [
+      "Final amendments",
+      455
+    ]
+  ],
+  "decisions": [
+    {
+      "id": "Q1",
+      "criterion": "Make financial health the primary purpose of daily bookkeeping",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q2",
+      "criterion": "Let beginners record purchases and experts inspect the underlying postings",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q3",
+      "criterion": "Limit ownership to one individual with multiple accounts",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q4",
+      "criterion": "Require double entry for every posted event",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q5",
+      "criterion": "Keep the core fully functional offline without registration",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q6",
+      "criterion": "Prepare a public App Store product with migration, privacy and accessibility checks",
+      "target": "V1.0",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Local 1.0.0 preparation underway. Signed TestFlight, production migration and physical accessibility gates open",
+      "evidence": [
+        "PROGRESS.md#v10--public-release-preparation--2026-12-24"
+      ]
+    },
+    {
+      "id": "Q7",
+      "criterion": "Support at least USD and TWD, en-US and zh-Hant independently of region with no Taiwan-specific engine assumptions",
+      "target": "V0.6",
+      "owner": "FinancialCore",
+      "verification": "Exact numeric unit cases",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": [],
+      "qualifiedBy": [
+        "Q274",
+        "Q417"
+      ]
+    },
+    {
+      "id": "Q8",
+      "criterion": "Recognize expenses and income on accrual, including purchases before card payment",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q9",
+      "criterion": "Fix the five fundamental types as assets, liabilities, equity, income and expenses",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Five types tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/AccountClassificationTests.swift"
+      ]
+    },
+    {
+      "id": "Q10",
+      "criterion": "Aggregate customizable nested accounts under a starter chart",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Nested account aggregation tested. Starter chart pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/BalanceAggregationTests.swift"
+      ]
+    },
+    {
+      "id": "Q11",
+      "criterion": "Allow multiple debit and credit lines, including fees and split purchases",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q12",
+      "criterion": "Require one selected base currency per ledger",
+      "target": "V0.1",
+      "owner": "FinancialCore",
+      "verification": "Exact numeric unit cases",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q13",
+      "criterion": "Denominate each monetary account in one currency",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q14",
+      "criterion": "Record cross-currency transfers with original amounts, actual rate and explicit fees",
+      "target": "V0.6",
+      "owner": "Foreign exchange",
+      "verification": "D/E cross-period replay",
+      "status": "Confirmed",
+      "state": "Offline exchange retains exact native and book amounts, a manual rate, and separate fees",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookTests/WorkspaceWorkflowTests.swift",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/OfflineFXTests.swift"
+      ]
+    },
+    {
+      "id": "Q15",
+      "criterion": "Ship balance sheet, income statement and cash flow statement together",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q16",
+      "criterion": "Query historical dates, arbitrary intervals and comparative periods",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q17",
+      "criterion": "Compare monthly category budgets with actual expenses",
+      "target": "V0.7",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Monthly and annual category consumption from actual expenses verified",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ],
+      "qualifiedBy": [
+        "Q421"
+      ]
+    },
+    {
+      "id": "Q18",
+      "criterion": "Record purchases, sales, dividends and realized results before adding live pricing",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Confirmed",
+      "state": "Book-currency holdings, transactions, dividends and manual prices available",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ],
+      "qualifiedBy": [
+        "Q419"
+      ]
+    },
+    {
+      "id": "Q19",
+      "criterion": "Remind users about recurring templates and require confirmation to post",
+      "target": "V0.7",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Due occurrences require confirmation and deduplicate on repeat. Notifications pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q20",
+      "criterion": "Offer guided and manual journal workflows through the same engine",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Guided and manual posting share the ledger validator and SwiftData repository",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookTests/WorkspaceWorkflowTests.swift"
+      ],
+      "qualifiedBy": [
+        "Q254"
+      ]
+    },
+    {
+      "id": "Q21",
+      "criterion": "Reject atomically unless at least two distinct active accounts, positive directed lines and equal base totals",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Entry validation and atomic in-memory application tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/PostingTests.swift",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/JournalEntryTests.swift",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/InMemoryLedgerTests.swift"
+      ]
+    },
+    {
+      "id": "Q22",
+      "criterion": "Store money in checked Int64 minor units and calculate rates and quantities in Decimal",
+      "target": "V0.1",
+      "owner": "FinancialCore",
+      "verification": "Exact numeric unit cases",
+      "status": "Confirmed",
+      "state": "Checked money and Decimal rate primitives tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialCoreTests/MoneyTests.swift"
+      ]
+    },
+    {
+      "id": "Q23",
+      "criterion": "Exclude drafts, preserve posted entries and include both original and reversal in history",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Draft isolation and linked reversal history tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookTests/JournalDraftBalanceTests.swift",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/JournalCorrectionTests.swift"
+      ]
+    },
+    {
+      "id": "Q24",
+      "criterion": "Keep future transactions pending until effective, available for projections only",
+      "target": "V0.7",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Future specialized journal activity and recurring confirmation rejected. Upcoming templates are projections",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q25",
+      "criterion": "Allow postings only on posting accounts and aggregate groups from descendants",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Posting eligibility and descendant rollups tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/ChartOfAccountsTests.swift",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/BalanceAggregationTests.swift"
+      ]
+    },
+    {
+      "id": "Q26",
+      "criterion": "Delete unused accounts only, archive settled accounts with history and support restoration",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q27",
+      "criterion": "Offset opening positions with opening balance equity",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Opening equity offsets tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/OpeningPositionsTests.swift"
+      ]
+    },
+    {
+      "id": "Q28",
+      "criterion": "Permit reverse normal balances with contextual warnings",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q29",
+      "criterion": "Separate normal side from type for contra accounts",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Contra sides and signed rollups tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/AccountClassificationTests.swift",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/BalanceAggregationTests.swift"
+      ]
+    },
+    {
+      "id": "Q30",
+      "criterion": "Retain posted original amount, base amount and applied FX rate",
+      "target": "V0.6",
+      "owner": "Foreign exchange",
+      "verification": "D/E cross-period replay",
+      "status": "Confirmed",
+      "state": "Native amount, carrying amount and source transaction rate survive disk replay",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/OfflineFXTests.swift"
+      ]
+    },
+    {
+      "id": "Q31",
+      "criterion": "Prioritize actual rates, support manual and cached sources offline and add optional online rates later",
+      "target": "V0.6",
+      "owner": "Foreign exchange",
+      "verification": "D/E cross-period replay",
+      "status": "Confirmed",
+      "state": "Actual and manual dated rates available offline. Online sources pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/OfflineFXTests.swift"
+      ],
+      "qualifiedBy": [
+        "Q417"
+      ]
+    },
+    {
+      "id": "Q32",
+      "criterion": "Recognize gains and losses on disposal of foreign money",
+      "target": "V0.6",
+      "owner": "Foreign exchange",
+      "verification": "D/E cross-period replay",
+      "status": "Confirmed",
+      "state": "Realized FX on sales, spending and debt settlement",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/OfflineFXTests.swift"
+      ]
+    },
+    {
+      "id": "Q33",
+      "criterion": "Revalue monetary assets and liabilities at report dates without rewriting transactions",
+      "target": "V0.6",
+      "owner": "Foreign exchange",
+      "verification": "D/E cross-period replay",
+      "status": "Confirmed",
+      "state": "Dated monetary valuation available without posting revaluation entries",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/OfflineFXTests.swift"
+      ]
+    },
+    {
+      "id": "Q34",
+      "criterion": "Lock base currency after first posting and require controlled migration to change it",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q35",
+      "criterion": "Offer period locks with explicit audited reopening",
+      "target": "V0.3",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q36",
+      "criterion": "Support fiscal years starting in any month, default January",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Fiscal calendar primitive tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialCoreTests/AccountingDateTests.swift"
+      ]
+    },
+    {
+      "id": "Q37",
+      "criterion": "Audit posting, reversal, account and rate changes, imports and period administration",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q38",
+      "criterion": "Rebuild the balance sheet through the inclusive reporting date from posted activity",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Inclusive single-currency balance sheets tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V02ReportingTests.swift"
+      ]
+    },
+    {
+      "id": "Q39",
+      "criterion": "Distinguish current and noncurrent assets and liabilities including split obligations",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Current and noncurrent portions and card overpayment reclassification tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V02ReportingTests.swift"
+      ]
+    },
+    {
+      "id": "Q40",
+      "criterion": "Virtually close prior earnings and show current earnings without manual closing",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Fiscal prior and current earnings tested without closing entries",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V02ReportingTests.swift"
+      ]
+    },
+    {
+      "id": "Q41",
+      "criterion": "Explain net worth history, composition and changes",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q42",
+      "criterion": "Separate regular income and living costs from investment returns and other results with configurable classification",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Configurable regular, investment and other results tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V02ReportingTests.swift"
+      ]
+    },
+    {
+      "id": "Q43",
+      "criterion": "Compute regular surplus over positive regular income and show unavailable otherwise",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Regular savings rate and unavailable denominator tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V02ReportingTests.swift"
+      ]
+    },
+    {
+      "id": "Q44",
+      "criterion": "Present direct cash receipts and payments by activity",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Direct cash receipts and payments tested by activity",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V02ReportingTests.swift"
+      ]
+    },
+    {
+      "id": "Q45",
+      "criterion": "Configure eligible cash equivalents, including demand deposits by default and excluding fixed deposits by default",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Cash-equivalent inclusion follows chart eligibility. Setup defaults remain pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/OpeningPositionsTests.swift",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V02ReportingTests.swift"
+      ]
+    },
+    {
+      "id": "Q46",
+      "criterion": "Eliminate internal cash transfers and retain associated fees",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Internal transfer elimination and fee retention tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V02ReportingTests.swift"
+      ]
+    },
+    {
+      "id": "Q47",
+      "criterion": "Preserve applied cash classifications using the default policy in ACCOUNTING.md",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "In-memory posting classification and reversal preservation tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V02ReportingTests.swift"
+      ]
+    },
+    {
+      "id": "Q48",
+      "criterion": "Split one cash movement across activities such as loan principal and interest",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Compound cash allocations and noncash disclosures tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V02ReportingTests.swift"
+      ]
+    },
+    {
+      "id": "Q49",
+      "criterion": "Maintain moving average FX cost per monetary account and preserve same-currency transfer basis",
+      "target": "V0.6",
+      "owner": "Foreign exchange",
+      "verification": "D/E cross-period replay",
+      "status": "Confirmed",
+      "state": "Weighted native quantity and book basis replayed in effective date order",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/OfflineFXTests.swift"
+      ]
+    },
+    {
+      "id": "Q50",
+      "criterion": "Compute reproducible reporting adjustments and release them upon disposal",
+      "target": "V0.6",
+      "owner": "Foreign exchange",
+      "verification": "D/E cross-period replay",
+      "status": "Confirmed",
+      "state": "Cross-year realization and release of prior valuation verified",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/OfflineFXTests.swift"
+      ]
+    },
+    {
+      "id": "Q51",
+      "criterion": "Use the latest quote on or before the date, flag stale or missing data",
+      "target": "V0.6",
+      "owner": "Foreign exchange",
+      "verification": "D/E cross-period replay",
+      "status": "Confirmed",
+      "state": "Latest eligible rate selected by reporting date. Earlier quote identified in valuation",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/OfflineFXTests.swift"
+      ]
+    },
+    {
+      "id": "Q52",
+      "criterion": "Permit only bounded, explainable conversion residuals through a rounding account",
+      "target": "V0.6",
+      "owner": "Foreign exchange",
+      "verification": "D/E cross-period replay",
+      "status": "Confirmed",
+      "state": "Exact rounded conversion required. Zero unexplained residual and fees posted separately",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookTests/WorkspaceWorkflowTests.swift",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/OfflineFXTests.swift"
+      ]
+    },
+    {
+      "id": "Q53",
+      "criterion": "Reconcile trial balance, financial position, cash and equity and flag any unresolved difference",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Dataset A reconciled across statements, trial balance and account ledger",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V02ReportingTests.swift"
+      ]
+    },
+    {
+      "id": "Q54",
+      "criterion": "Start with journal, ledger and trial balance, include equity changes and account history by V1",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Journal, account ledger and trial balance APIs tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V02ReportingTests.swift"
+      ],
+      "qualifiedBy": [
+        "Q408"
+      ]
+    },
+    {
+      "id": "Q55",
+      "criterion": "Trace report values to records, quotes or formulas",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q56",
+      "criterion": "Start with stocks and ETFs, defer specialized funds and bonds, crypto and derivatives",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Rephased",
+      "state": "Stocks and ETFs in the book currency supported",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ],
+      "qualifiedBy": [
+        "Q419"
+      ]
+    },
+    {
+      "id": "Q57",
+      "criterion": "Group settlement accounts and security holdings by broker",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Confirmed",
+      "state": "Holdings identify broker and dedicated asset account",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q58",
+      "criterion": "Share security definitions across brokers with exchange, symbol, currency and precision",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Confirmed",
+      "state": "Exchange and symbol identify an instrument across brokers. Six fractional share digits supported",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q59",
+      "criterion": "Commit investment subledger and monetary effects together and reconcile them",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Confirmed",
+      "state": "Atomic specialized records and journal posting verified with rollback and recovery",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q60",
+      "criterion": "Use moving average cost per broker and security while retaining acquisition lots",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Confirmed",
+      "state": "Moving-average cost verified. Acquisition-lot audit pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q61",
+      "criterion": "Capitalize attributable purchase fees and preserve separate amounts",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Confirmed",
+      "state": "Buy fees capitalized in the position basis",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q62",
+      "criterion": "Deduct disposal fees and transaction taxes from proceeds before computing gain",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Confirmed",
+      "state": "Net sale proceeds and realized gains verified",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q63",
+      "criterion": "Track trade and settlement separately, default to immediate settlement",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Confirmed",
+      "state": "Immediate settlement available. Delayed settlement pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q64",
+      "criterion": "Separate gross dividends, net receipts and tax expense or receivable",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Confirmed",
+      "state": "Gross dividend, posted cash and tax withholding verified",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q65",
+      "criterion": "Handle splits first, schedule reverse splits, stock dividends, reinvestment and capital returns separately",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Rephased",
+      "state": "Forward splits preserve carrying cost. Other corporate actions pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ],
+      "qualifiedBy": [
+        "Q419"
+      ]
+    },
+    {
+      "id": "Q66",
+      "criterion": "Support fractional Decimal quantities and prices with instrument precision",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Confirmed",
+      "state": "Fractional share trades and transfers supported with Decimal inputs",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q67",
+      "criterion": "Preserve historical cost alongside dated market values",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Confirmed",
+      "state": "Manual dated prices shown alongside carrying cost",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q68",
+      "criterion": "Support manual and imported quotes with optional online providers later",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Confirmed",
+      "state": "Manual quotes available. Import and provider integration pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ],
+      "qualifiedBy": [
+        "Q419"
+      ]
+    },
+    {
+      "id": "Q69",
+      "criterion": "Attribute price change at original FX and currency change at final price",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q70",
+      "criterion": "Show costs, value, realized and unrealized gains, dividends, total return and allocation, defer XIRR and TWR",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Rephased",
+      "state": "Basis, market value, realized and unrealized amounts, and dividends shown. Portfolio return and allocation pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ],
+      "qualifiedBy": [
+        "Q419"
+      ]
+    },
+    {
+      "id": "Q71",
+      "criterion": "Preserve basis and acquisition history across broker transfers and separate fees",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Confirmed",
+      "state": "Transferred cost preserved between broker positions. Separate transfer-fee workflow pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q72",
+      "criterion": "Track major personal assets, ownership, acquisition, dates, estimates and linked debt",
+      "target": "Unscheduled",
+      "owner": "Fixed assets",
+      "verification": "I asset schedule",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q73",
+      "criterion": "Support optional straight-line depreciation with residual value and accumulated depreciation",
+      "target": "Unscheduled",
+      "owner": "Fixed assets",
+      "verification": "I asset schedule",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q74",
+      "criterion": "Preserve valuation history with source and notes for historical queries",
+      "target": "Unscheduled",
+      "owner": "Fixed assets",
+      "verification": "I asset schedule",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q75",
+      "criterion": "Reconcile accounting equity to estimated market wealth through incremental valuation adjustments",
+      "target": "V0.7",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q76",
+      "criterion": "Support common card and loan liabilities, payables and personal borrowing before margin debt",
+      "target": "V0.7",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Ordinary card liabilities and basic fixed-payment loans available",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q77",
+      "criterion": "Separate contractual loan terms from ledger-derived actual principal",
+      "target": "V0.7",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Loan agreement and journal-derived principal stored separately",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q78",
+      "criterion": "Track scheduled and actual allocations in a reconciled liability subledger",
+      "target": "V0.7",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Projected schedule and actual principal, interest and penalty available",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q79",
+      "criterion": "Group multiple physical and virtual cards under one billing liability",
+      "target": "V0.7",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q80",
+      "criterion": "Track limits, closing dates, due dates, statement and unbilled balances, payments and issuer minimums",
+      "target": "V0.7",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Manual limits, statement dates, minimums, due dates and balances available. Issuer matching pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q81",
+      "criterion": "Recognize purchases by transaction date and reconcile issuer posting, statement and payment dates",
+      "target": "V0.7",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q82",
+      "criterion": "Keep authorizations pending and replace or release them on finalization",
+      "target": "V0.7",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q83",
+      "criterion": "Classify ordinary card payments by underlying purchases and distinguish financing advances",
+      "target": "V0.7",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Card payment allocates operating and investing activity without expensing it again",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q84",
+      "criterion": "Link partial refunds and chargebacks to originals at their own effective dates",
+      "target": "V0.7",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Partial refunds link to the original card charge and use the refund date",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q85",
+      "criterion": "Classify purchase cash back as expense reduction and general bonuses as income, track points without speculative value",
+      "target": "Unscheduled",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q86",
+      "criterion": "Recognize acquired value and full installment liability on acquisition",
+      "target": "V0.7",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q87",
+      "criterion": "Track individual plans and prevent double-counting within card bills",
+      "target": "After V1",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q88",
+      "criterion": "Start with fixed repayment schedules, extend to equal principal, interest-only, bullet and custom schedules",
+      "target": "V0.7",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Rephased",
+      "state": "Fixed-payment loan projections implemented",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ],
+      "qualifiedBy": [
+        "Q420"
+      ]
+    },
+    {
+      "id": "Q89",
+      "criterion": "Project amortization with zero-rate handling, final rounding cleanup and actual schedule reconciliation",
+      "target": "V0.7",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Zero-rate and final residual handling verified. Actual components remain separate",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q90",
+      "criterion": "Preserve rate history and regenerate future projections when rates change",
+      "target": "After V1",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q91",
+      "criterion": "Configure periodic, actual/365 fixed, actual/360, specified 30/360 and lender-provided interest",
+      "target": "After V1",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Rephased",
+      "state": "Pending verification",
+      "evidence": [],
+      "qualifiedBy": [
+        "Q420"
+      ]
+    },
+    {
+      "id": "Q92",
+      "criterion": "Allow optional accrual with later settlement without duplicate interest",
+      "target": "Unscheduled",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q93",
+      "criterion": "Record extra principal and penalties separately, support shorter term, lower payment or revised lender schedule",
+      "target": "V0.7",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q94",
+      "criterion": "Link settled and new refinancing agreements and distinguish direct settlement from cash received",
+      "target": "After V1",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q95",
+      "criterion": "Associate secured obligations with assets while valuing each independently",
+      "target": "Unscheduled",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q96",
+      "criterion": "Derive current principal due within twelve months at reporting date without reclassification postings",
+      "target": "V0.7",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q97",
+      "criterion": "Explain debt ratios, credit utilization, burden, balances and payoff estimates without universal thresholds",
+      "target": "Unscheduled",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q98",
+      "criterion": "Isolate debt simulations including extra payments, avalanche, snowball and refinancing comparisons",
+      "target": "After V1",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Rephased",
+      "state": "Pending verification",
+      "evidence": [],
+      "qualifiedBy": [
+        "Q420"
+      ]
+    },
+    {
+      "id": "Q99",
+      "criterion": "Separate agreements, projections, simulations and posted results",
+      "target": "V0.7",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q100",
+      "criterion": "Reconcile actual payment components with projections and preserve discrepancies",
+      "target": "V0.7",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q101",
+      "criterion": "Start with category limits and leave room for other budgeting methods",
+      "target": "V0.7",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Category spending limits and visual usage warnings delivered",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q102",
+      "criterion": "Link plans to existing expense accounts using separate budget records",
+      "target": "V0.7",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Budget links to an expense or expense-group account",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q103",
+      "criterion": "Support parent caps and child limits without summing both into budget totals",
+      "target": "V0.7",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Parent and child budgets are measured independently without adding their caps",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q104",
+      "criterion": "Support monthly and annual budgets with optional monthly distribution, defer other intervals",
+      "target": "V0.7",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Monthly and annual category limits available. Distribution pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ],
+      "qualifiedBy": [
+        "Q421"
+      ]
+    },
+    {
+      "id": "Q105",
+      "criterion": "Consume budget on expense recognition and forecast settlement separately",
+      "target": "V0.7",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Budget actuals follow expense recognition and dated refunds",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q106",
+      "criterion": "Configure eligible household expenses, exclude principal, transfers, acquisitions and valuation effects by default",
+      "target": "V0.7",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q107",
+      "criterion": "Copy reusable templates into independent monthly plans",
+      "target": "V0.7",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q108",
+      "criterion": "Offer optional category rollover, off by default",
+      "target": "After V1",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q109",
+      "criterion": "Show consumption, remainder, variance, elapsed time and suitable projections",
+      "target": "V0.7",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Budget used and remaining amounts available. Projection pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q110",
+      "criterion": "Configure alerts at 80%, 100%, excess, projected excess and period end without repeated crossings",
+      "target": "V0.7",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "In-app usage warnings at 80 percent and over budget. Notifications pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q111",
+      "criterion": "Preserve original and revised limits with adjustment history",
+      "target": "V0.7",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q112",
+      "criterion": "Track independent goals with amounts, dates, priorities and progress",
+      "target": "V0.7",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Independent targets, dates and contribution progress available. Priority pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q113",
+      "criterion": "Allocate money virtually without changing financial balances",
+      "target": "V0.7",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Virtual reservations preserve the posted balance",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q114",
+      "criterion": "Block new overallocations and flag withdrawal shortfalls without blocking real transactions",
+      "target": "V0.7",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "New overallocations rejected. Actual withdrawals remain allowed and expose shortfalls",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q115",
+      "criterion": "Compute required monthly contributions from remaining shortfall and time",
+      "target": "V0.7",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Remaining monthly contribution and overdue status available",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q116",
+      "criterion": "Suggest priority and proportional goal funding with confirmation",
+      "target": "Unscheduled",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q117",
+      "criterion": "Project opening cash plus expected inflows less outflows using explicit assumptions",
+      "target": "After V1",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Rephased",
+      "state": "Pending verification",
+      "evidence": [],
+      "qualifiedBy": [
+        "Q421"
+      ]
+    },
+    {
+      "id": "Q118",
+      "criterion": "Start with daily 90-day and monthly 12-month horizons before long-term scenarios",
+      "target": "After V1",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q119",
+      "criterion": "Identify account-level shortages even with positive consolidated cash",
+      "target": "After V1",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q120",
+      "criterion": "Label confirmed, contractual, expected, estimated and hypothetical inputs",
+      "target": "After V1",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q121",
+      "criterion": "Link actuals to explicit schedules, confirm uncertain matches and avoid overlapping forecast inputs",
+      "target": "After V1",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q122",
+      "criterion": "Divide eligible liquid assets by average essential costs with a user-selected target",
+      "target": "Unscheduled",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q123",
+      "criterion": "Display transparent financial indicators and trends without an opaque composite score",
+      "target": "Unscheduled",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q124",
+      "criterion": "Compare independent planning scenarios without journal changes",
+      "target": "After V1",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q125",
+      "criterion": "Model retirement deterministically with inflation and sensitivity before probabilistic simulations",
+      "target": "After V1",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q126",
+      "criterion": "Start with CSV, TSV and native JSON, defer spreadsheet, bank-specific, PDF and image adapters",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "CSV and TSV stage through mapping; verified native JSON restores the full current ledger",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ],
+      "qualifiedBy": [
+        "Q422"
+      ]
+    },
+    {
+      "id": "Q127",
+      "criterion": "Defer direct financial institution connectivity and preserve offline alternatives",
+      "target": "After V1",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q128",
+      "criterion": "Map arbitrary columns, dates, signs, delimiters, encodings and numeric conventions",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Named column, date, sign, encoding, delimiter and decimal conventions verified for supported formats",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q129",
+      "criterion": "Reuse institution profiles and detect source format changes",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Saved profiles preserve mapping and rules; missing source headings require a mapping update",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q130",
+      "criterion": "Stage, normalize, validate, match, review and post through ledger rules",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Staging, preview and explicit reviewed posting verified",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q131",
+      "criterion": "Allow valid subsets with atomic approved batches and retained errors",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Approved subsets commit atomically; invalid records and unreviewed rows remain in staging",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q132",
+      "criterion": "Retain import batch identity, history and linked reversal respecting locks and reconciliation",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Stable batch and row identities, linked reversals and reconciliation protection verified",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q133",
+      "criterion": "Exclude only confirmed duplicates and retain ambiguous identical-looking purchases for review",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Ambiguous repeats stay in review; exclusion requires an explicit decision",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q134",
+      "criterion": "Link statements to existing manual records while retaining notes, category and issuer date",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Scoped posting candidates link without replacing the existing journal or source evidence",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q135",
+      "criterion": "Suggest transfers across accounts including different dates, FX and fees",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Same-account posting matches across three days verified. Automated cross-currency and fee-aware pairing pending",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q136",
+      "criterion": "Match both sides of a card payment as one settlement",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Existing card or bank-side payments can be linked by date and amount. Issuer-specific matching pending",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q137",
+      "criterion": "Apply editable prioritized local categorization rules",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Editable ordered per-profile rules can override the offset account",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q138",
+      "criterion": "Normalize merchant aliases while retaining raw descriptions",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "First matching merchant alias applies while raw source fields are retained",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q139",
+      "criterion": "Require acceptance before learning a rule from corrections",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Rules only change through explicit profile editing. Learning from corrections remains pending",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q140",
+      "criterion": "Prefer local assistance and require explicit consent for external AI and confirmation of classifications",
+      "target": "After V1",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q141",
+      "criterion": "Reconcile bank, card, brokerage cash and loan balances against statements",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Native-currency asset and liability accounts support monetary statements with explicit posting selection",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q142",
+      "criterion": "Maintain uncleared, cleared and reconciled states per posting outside immutable amounts",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Uncleared, cleared and reconciled are derived separately from immutable amounts",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q143",
+      "criterion": "Require zero unexplained difference in native minor units without silent adjustments",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Reconciliation requires zero residual in native minor units",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q144",
+      "criterion": "Protect completed reconciliations and preserve reopening history independent of locks",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Completed statements protect selected postings, and reopening retains their review evidence",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q145",
+      "criterion": "Reconcile security quantities, costs and cash separately with documented method differences",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Security quantity and cost are reviewed separately from brokerage cash. Documented cost-method differences are retained",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q146",
+      "criterion": "Export all financial records with stable identifiers and documented relationships in CSV and JSON",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Complete current-ledger JSON and stable posted-journal CSV delivered. Other record classes in CSV pending",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q147",
+      "criterion": "Export PDF, CSV and JSON reports from the same calculation results with configurable scope",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Date-scoped reports share one result model across PDF, CSV and JSON",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q148",
+      "criterion": "Restore a versioned encrypted backup including settings, attachments, audit and related records",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Portable current-ledger records and audit recovered in a fresh store. Later data types pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/LedgerRecoveryTests.swift"
+      ]
+    },
+    {
+      "id": "Q149",
+      "criterion": "Validate in an isolated store, create recovery snapshot and confirm before switching",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Isolated replay, stale preview rejection, encrypted recovery copy and atomic replacement verified",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/LedgerRecoveryTests.swift"
+      ]
+    },
+    {
+      "id": "Q150",
+      "criterion": "Keep access, export, backup, restore and deletion independent of an online account or subscription",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Offline export and restore workflows delivered. Scoped erasure pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/LedgerRecoveryTests.swift"
+      ]
+    },
+    {
+      "id": "Q151",
+      "criterion": "Compile independently testable modules into one local-first application",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q152",
+      "criterion": "Express financial concepts and rules through explicit Swift domain types",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q153",
+      "criterion": "Limit domain dependencies to Swift and appropriate Foundation types",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q154",
+      "criterion": "Enforce inward dependencies using access control and target boundaries",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q155",
+      "criterion": "Separate ledger, reporting, FX, investments, assets, debt, budgets, planning, import and reconciliation logically",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q156",
+      "criterion": "Validate all financial effects through the general ledger",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q157",
+      "criterion": "Share only stable primitives for money, currency, rates, quantities, dates and rounding",
+      "target": "V0.1",
+      "owner": "FinancialCore",
+      "verification": "Exact numeric unit cases",
+      "status": "Confirmed",
+      "state": "Currency implemented",
+      "evidence": [
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "Q158",
+      "criterion": "Prefer immutable value semantics and explicit identity, isolate mutable state",
+      "target": "V0.1",
+      "owner": "FinancialCore",
+      "verification": "Exact numeric unit cases",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q159",
+      "criterion": "Wrap UUIDs in entity-specific identifier types",
+      "target": "V0.1",
+      "owner": "FinancialCore",
+      "verification": "Identity and UUID serialization tests",
+      "status": "Confirmed",
+      "state": "Typed UUIDs tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialCoreTests/EntityIDTests.swift"
+      ]
+    },
+    {
+      "id": "Q160",
+      "criterion": "Make journal entries own their lines and validate external state at posting",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Ordered entries and commit-time chart validation tested in memory",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/PostingTests.swift",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/JournalEntryTests.swift",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/InMemoryLedgerTests.swift"
+      ]
+    },
+    {
+      "id": "Q161",
+      "criterion": "Separate incomplete drafts from validated entries",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Incomplete drafts and posting type separation verified",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/JournalDraftTests.swift"
+      ]
+    },
+    {
+      "id": "Q162",
+      "criterion": "Encapsulate checked money arithmetic and reject incompatible currencies",
+      "target": "V0.1",
+      "owner": "FinancialCore",
+      "verification": "Exact numeric unit cases",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q163",
+      "criterion": "Expose intentional use cases for recording, reversing, reporting and reconciliation",
+      "target": "V0.3",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q164",
+      "criterion": "Separate commands and queries against the same store",
+      "target": "V0.3",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q165",
+      "criterion": "Return typed domain errors with localization at the UI boundary",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q166",
+      "criterion": "Prototype SwiftData behind interfaces and prove atomicity, migration, performance and recovery",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Package repository and fault injection verified. Large-ledger performance pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SwiftDataLedgerRepositoryTests.swift"
+      ]
+    },
+    {
+      "id": "Q167",
+      "criterion": "Map domain values separately to SwiftData records",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Domain mapping and disk reopen verified",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SwiftDataLedgerRepositoryTests.swift"
+      ]
+    },
+    {
+      "id": "Q168",
+      "criterion": "Use aggregate repositories and dedicated report queries",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q169",
+      "criterion": "Commit journal, specialized records and audit through one unit of work",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Journal and balances applied atomically in memory. Durable audit and subledger work pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/InMemoryLedgerTests.swift"
+      ]
+    },
+    {
+      "id": "Q170",
+      "criterion": "Rebuild derived balances from posted entries and cache only after measurement",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q171",
+      "criterion": "Enforce strict concurrency with main-actor UI, isolated storage and Sendable values",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q172",
+      "criterion": "Assemble dependencies at startup through constructors without global locators",
+      "target": "V0.3",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q173",
+      "criterion": "Inject clocks and ID providers where required for repeatable behavior",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q174",
+      "criterion": "Add cohesive targets incrementally inside one local package",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Package structure verified",
+      "evidence": [
+        "PROGRESS.md"
+      ],
+      "qualifiedBy": [
+        "Q429"
+      ]
+    },
+    {
+      "id": "Q175",
+      "criterion": "Preserve current work and data through independently verified migration increments",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q176",
+      "criterion": "Introduce an explicit ledger root with one active personal ledger",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q177",
+      "criterion": "Scope independently queried financial records by ledger and reject cross-ledger references",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Domain ledger scope tested. Persistence pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/ChartOfAccountsTests.swift"
+      ]
+    },
+    {
+      "id": "Q178",
+      "criterion": "Store chart hierarchy, accounting classifications and lifecycle separately from appearance",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Domain chart structure tested. Lifecycle and persistence pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/ChartOfAccountsTests.swift"
+      ]
+    },
+    {
+      "id": "Q179",
+      "criterion": "Offer editable optional account codes independent of identity and hierarchy",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q180",
+      "criterion": "Use stable system roles with ledger-scoped cardinality independent of display names",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q181",
+      "criterion": "Map old transaction headers and lines to JournalEntryRecord and PostingRecord preserving IDs",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q182",
+      "criterion": "Record effective date, number, memo, kind, source, reversal, currency, timestamps and operation",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q183",
+      "criterion": "Support readable references separate from UUIDs, allowing gaps and offline collision handling",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q184",
+      "criterion": "Store ordered postings with account, side, original and base amounts, applied rate and memo",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Ordered posting lines and amounts tested. Persistence and FX metadata pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/JournalEntryTests.swift"
+      ]
+    },
+    {
+      "id": "Q185",
+      "criterion": "Store positive amounts and explicit debit or credit direction",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Positive amounts and explicit side tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/PostingTests.swift"
+      ]
+    },
+    {
+      "id": "Q186",
+      "criterion": "Persist drafts separately and promote them atomically",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Durable drafts and atomic promotion verified",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SwiftDataLedgerRepositoryTests.swift"
+      ]
+    },
+    {
+      "id": "Q187",
+      "criterion": "Version currency precision independently from display formatting",
+      "target": "V0.1",
+      "owner": "FinancialCore",
+      "verification": "Exact numeric unit cases",
+      "status": "Confirmed",
+      "state": "Catalog v1, persistence pending",
+      "evidence": [
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "Q188",
+      "criterion": "Define rates as destination units per source unit",
+      "target": "V0.1",
+      "owner": "FinancialCore",
+      "verification": "Exact numeric unit cases",
+      "status": "Confirmed",
+      "state": "Directional rates tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialCoreTests/RoundingTests.swift"
+      ]
+    },
+    {
+      "id": "Q189",
+      "criterion": "Prototype canonical decimal strings with exact round-trip tests and compare native Decimal queries",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Provisional target",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q190",
+      "criterion": "Preserve multiple sourced and timestamped observations per currency pair and date",
+      "target": "V0.6",
+      "owner": "Foreign exchange",
+      "verification": "D/E cross-period replay",
+      "status": "Confirmed",
+      "state": "Transaction observations and manual dated rates retained locally. Provider timestamps pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/OfflineFXTests.swift"
+      ]
+    },
+    {
+      "id": "Q191",
+      "criterion": "Validate Gregorian calendar dates and persist YYYYMMDD keys separate from instants",
+      "target": "V0.1",
+      "owner": "FinancialCore",
+      "verification": "Exact numeric unit cases",
+      "status": "Confirmed",
+      "state": "Gregorian day keys tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialCoreTests/AccountingDateTests.swift"
+      ]
+    },
+    {
+      "id": "Q192",
+      "criterion": "Use ledger time zone for defaults and cutoffs regardless of travel",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q193",
+      "criterion": "Keep trade, settlement, bank and due dates in appropriate specialized records",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q194",
+      "criterion": "Reproduce classifications by effective date and protect posted type and currency",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q195",
+      "criterion": "Use stable authoritative identifiers and verify optional navigation relationships",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Ledger record identities and references checked in memory. Persistence pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/LedgerIntegrityTests.swift"
+      ]
+    },
+    {
+      "id": "Q196",
+      "criterion": "Restrict removal of authoritative history and cascade only disposable records such as drafts",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q197",
+      "criterion": "Append audit events atomically with financial and administrative changes",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Journal operation and audit commit verified. Administrative changes pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SwiftDataLedgerRepositoryTests.swift"
+      ]
+    },
+    {
+      "id": "Q198",
+      "criterion": "Version schema migrations, compare statements and retain a recovery source before activation",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Synthetic package upgrade, snapshot equality and ending cash verified. App activation pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SwiftDataLedgerRepositoryTests.swift"
+      ]
+    },
+    {
+      "id": "Q199",
+      "criterion": "Prepare defaulted or optional fields and optional relationships without unique constraints, keep sync disabled",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": [],
+      "qualifiedBy": [
+        "Q213",
+        "Q423"
+      ]
+    },
+    {
+      "id": "Q200",
+      "criterion": "Index observed query patterns after profiling reads and writes",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q201",
+      "criterion": "Verify local ACID guarantees under interruption and failure",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Rollback before save and retry after save verified. Forced interruption pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SwiftDataLedgerRepositoryTests.swift"
+      ]
+    },
+    {
+      "id": "Q202",
+      "criterion": "Route all financial changes through one coordinator per active ledger",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q203",
+      "criterion": "Serialize final validation and commitment while permitting independent reads",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Process-local SwiftData final revision check and save serialized",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/InMemoryLedgerTests.swift",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SwiftDataLedgerRepositoryTests.swift"
+      ]
+    },
+    {
+      "id": "Q204",
+      "criterion": "Store operation identity with result, replay identical requests and reject changed payloads",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Durable identical retry and concurrent deduplication verified",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/InMemoryLedgerTests.swift",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/JournalCorrectionTests.swift",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SwiftDataLedgerRepositoryTests.swift"
+      ]
+    },
+    {
+      "id": "Q205",
+      "criterion": "Check local revisions for stale edits and add causality for distributed conflicts",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q206",
+      "criterion": "Use actor isolation and guard against interleaving during final validation and save",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Actor-isolated durable save and fresh revision check verified",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/InMemoryLedgerTests.swift",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SwiftDataLedgerRepositoryTests.swift"
+      ]
+    },
+    {
+      "id": "Q207",
+      "criterion": "Generate related reports from one immutable financial and valuation snapshot",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q208",
+      "criterion": "Increment local revision after successful changes independent of distributed identity",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q209",
+      "criterion": "Run expensive cancellable computations outside UI isolation and discard obsolete results",
+      "target": "V0.4",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q210",
+      "criterion": "Associate cached results with all source revisions, assumptions and policy versions",
+      "target": "Unscheduled",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q211",
+      "criterion": "Offer private iCloud sync after recovery verification with local-only operation preserved",
+      "target": "After V1",
+      "owner": "Sync",
+      "verification": "P multi-store simulation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": [],
+      "qualifiedBy": [
+        "Q423"
+      ]
+    },
+    {
+      "id": "Q212",
+      "criterion": "Accept valid offline changes and reconcile conflicts after reconnect",
+      "target": "After V1",
+      "owner": "Sync",
+      "verification": "P multi-store simulation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q213",
+      "criterion": "Prototype application-managed CloudKit transport with explicit aggregate validation",
+      "target": "After V1",
+      "owner": "Sync",
+      "verification": "P multi-store simulation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q214",
+      "criterion": "Stage complete versioned operation envelopes before committing remote changes",
+      "target": "After V1",
+      "owner": "Sync",
+      "verification": "P multi-store simulation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q215",
+      "criterion": "Enqueue enabled sync work atomically and retry idempotently without echoing remote operations",
+      "target": "After V1",
+      "owner": "Sync",
+      "verification": "P multi-store simulation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q216",
+      "criterion": "Resolve conflicts by entity semantics and preserve competing drafts",
+      "target": "After V1",
+      "owner": "Sync",
+      "verification": "P multi-store simulation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q217",
+      "criterion": "Detect competing effective reversals of one original",
+      "target": "After V1",
+      "owner": "Sync",
+      "verification": "P multi-store simulation",
+      "status": "Confirmed",
+      "state": "Competing reversals rejected in memory",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/JournalCorrectionTests.swift"
+      ]
+    },
+    {
+      "id": "Q218",
+      "criterion": "Quarantine conflicting sales and converge deterministically without unsupported shorts",
+      "target": "After V1",
+      "owner": "Sync",
+      "verification": "P multi-store simulation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q219",
+      "criterion": "Require review of delayed entries affecting locked periods",
+      "target": "After V1",
+      "owner": "Sync",
+      "verification": "P multi-store simulation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q220",
+      "criterion": "Review economic duplicates across devices even when IDs differ",
+      "target": "After V1",
+      "owner": "Sync",
+      "verification": "P multi-store simulation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q221",
+      "criterion": "Quarantine incomplete, invalid or incompatible operations and flag report incompleteness",
+      "target": "After V1",
+      "owner": "Sync",
+      "verification": "P multi-store simulation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q222",
+      "criterion": "Verify structural, accounting, subledger and operational integrity",
+      "target": "V0.5",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Restore validates ledger replay, audit and statement generation. Specialized subledger checks pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/LedgerIntegrityTests.swift",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/LedgerRecoveryTests.swift"
+      ]
+    },
+    {
+      "id": "Q223",
+      "criterion": "Restrict writes and uploads during corruption recovery while preserving diagnostic, export and restore access",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q224",
+      "criterion": "Protect encrypted recovery snapshots before high-impact operations with retention limits",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q225",
+      "criterion": "Show integrity, backup and later sync diagnostics separately",
+      "target": "V0.5",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q226",
+      "criterion": "Offer optional app lock with immediate, one, five or fifteen minute background timeout",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Required app lock with four background intervals. Default is immediate",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookTests/LedgerAccessTests.swift"
+      ]
+    },
+    {
+      "id": "Q227",
+      "criterion": "Use device-owner biometrics with system passcode fallback offline",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Device-owner policy wired. Physical biometric and passcode verification pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookTests/LedgerAccessTests.swift"
+      ]
+    },
+    {
+      "id": "Q228",
+      "criterion": "Require fresh authentication for sensitive operations and confirm destructive changes",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Fresh authentication and explicit restore confirmation delivered",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookTests/LedgerAccessTests.swift"
+      ]
+    },
+    {
+      "id": "Q229",
+      "criterion": "Keep records intact and locked after authentication failure",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Denied unlock and independent sensitive-action authentication tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookTests/LedgerAccessTests.swift"
+      ]
+    },
+    {
+      "id": "Q230",
+      "criterion": "Cover all inactive app windows with a neutral privacy screen",
+      "target": "V0.5",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Backgrounding with the restore screen open conceals it until reauthentication in the simulator",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookUITests/DuoBookUITests.swift"
+      ]
+    },
+    {
+      "id": "Q231",
+      "criterion": "Mask monetary values including charts and accessible descriptions",
+      "target": "V0.5",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q232",
+      "criterion": "Offer detected sharing and capture protection without promising screenshot prevention",
+      "target": "V0.5",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q233",
+      "criterion": "Hide financial notification details by default",
+      "target": "V0.5",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q234",
+      "criterion": "Require explicit opt-in per external display surface",
+      "target": "Unscheduled",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q235",
+      "criterion": "Verify complete protection for store, sidecars, statements, attachments and temporary exports",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Active store and present sidecar backup exclusion verified in simulator. Locked-device file access pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookTests/WorkspaceWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q236",
+      "criterion": "Store secrets in Keychain with accessibility matched to recovery needs",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q237",
+      "criterion": "Start with native file protection and evaluate extra encryption against a threat model",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Complete Protection configured for the active store and recovery copy. Physical validation pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookTests/WorkspaceWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q238",
+      "criterion": "Minimize account details to nicknames and optional last four digits, exclude credentials",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q239",
+      "criterion": "Remove temporary statement copies after processing unless protected archival is requested",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Import and export use in-memory file contents; protected storage retains staged evidence and decisions",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q240",
+      "criterion": "Store protected attachment files with linked metadata and include originals in backups",
+      "target": "Unscheduled",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q241",
+      "criterion": "Require authenticated encryption for versioned portable backups and warn on plaintext export",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Authenticated encrypted backups, tamper rejection and plaintext CSV warning delivered",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/LedgerRecoveryTests.swift"
+      ]
+    },
+    {
+      "id": "Q242",
+      "criterion": "Support portable password-based recovery without the original device",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Password recovery into an independent store verified. Replacement device verification pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/LedgerRecoveryTests.swift"
+      ]
+    },
+    {
+      "id": "Q243",
+      "criterion": "Offer independent recovery key and explain lost-secret consequences without developer escrow",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Password loss disclosed. Independent recovery key pending",
+      "evidence": [
+        "PROGRESS.md",
+        "SECURITY.md"
+      ]
+    },
+    {
+      "id": "Q244",
+      "criterion": "Report backup freshness and distinguish device-local snapshots from independent recovery",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Rolling local recovery copy is distinguished from portable backup. Freshness reminders pending",
+      "evidence": [
+        "PROGRESS.md",
+        "SECURITY.md"
+      ]
+    },
+    {
+      "id": "Q245",
+      "criterion": "Separate system backup, portable backup and sync with explicit strict local-only exclusions",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Active ledger and local recovery files excluded from system backup. Portable Files export is explicit",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookTests/WorkspaceWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q246",
+      "criterion": "Exclude financial data and secrets from analytics and diagnostics",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q247",
+      "criterion": "Launch without advertising or behavioral tracking",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q248",
+      "criterion": "Require explicit online provider activation and disclose minimal requested symbols or currency pairs",
+      "target": "After V1",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q249",
+      "criterion": "Preview sensitive export scope, authenticate, warn and clean temporary files",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Full journal CSV warning and fresh authentication delivered. Export handed to system file exporter",
+      "evidence": [
+        "PROGRESS.md",
+        "SECURITY.md"
+      ]
+    },
+    {
+      "id": "Q250",
+      "criterion": "Confirm and verify scoped erasure, distinguish external backups and prevent unintended cloud resurrection",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q251",
+      "criterion": "Present Home, Accounts, Transactions, Reports and Planning with separate creation action",
+      "target": "V1.0",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": [],
+      "qualifiedBy": [
+        "Q413"
+      ]
+    },
+    {
+      "id": "Q252",
+      "criterion": "Offer Add Transaction across major sections and Home shortcuts",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q253",
+      "criterion": "Preserve separate navigation history per tab",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q254",
+      "criterion": "Progressively disclose accounting detail with optional expanded defaults",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q255",
+      "criterion": "Lead with market net worth when sufficiently valued and disclose gaps",
+      "target": "V0.7",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q256",
+      "criterion": "Prioritize urgent issues, wealth, quick actions, monthly summary, cash, payments, budgets and recent activity",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q257",
+      "criterion": "Allow section ordering, visibility, favorites and reset after the basic experience",
+      "target": "After V1",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q258",
+      "criterion": "Provide historical trend charts with accessible summaries and eventual interactive comparison",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": [],
+      "qualifiedBy": [
+        "Q414"
+      ]
+    },
+    {
+      "id": "Q259",
+      "criterion": "Start expense entry with amount, category and account",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Guided expense includes amount, expense category and payment account",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookTests/WorkspaceWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q260",
+      "criterion": "Start with native input before accessible calculator expressions",
+      "target": "After V1",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q261",
+      "criterion": "Suggest transparent dates, currencies, accounts and merchants with visible confirmation",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q262",
+      "criterion": "Support favorite templates and duplication separate from scheduled recurrence",
+      "target": "V0.7",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q263",
+      "criterion": "Display allocated and remaining totals in a guided split editor",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q264",
+      "criterion": "Offer manual lines with live balance checks, drafts and review",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Compound entry validation and durable draft promotion verified",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookTests/WorkspaceWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q265",
+      "criterion": "Show Edit as a traceable reversal and replacement with impact review",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Atomic linked reversal and replacement verified. Detailed impact preview pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/JournalCorrectionTests.swift",
+        "../DuoBookTests/WorkspaceWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q266",
+      "criterion": "Group familiar financial accounts and expose full chart in advanced view",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Account type groups, custom groups and subaccount navigation available",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookUITests/DuoBookUITests.swift"
+      ]
+    },
+    {
+      "id": "Q267",
+      "criterion": "Show balances, activity and history with specialized account details when available",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Account balances and account ledger offered. Specialized account details pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookUITests/DuoBookUITests.swift"
+      ]
+    },
+    {
+      "id": "Q268",
+      "criterion": "Show native amounts first and consolidated equivalents with rate dates",
+      "target": "V0.6",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Transaction detail and the FX valuation view show native and historical amounts and the rate date",
+      "evidence": [
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "Q269",
+      "criterion": "Group events by accounting day and show transfers once",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Journal grouped by accounting day with each transfer shown once",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookTests/WorkspaceWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q270",
+      "criterion": "Begin with keyword and common filters and extend to saved combined searches",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Memo and account search and account filtering available",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookUITests/DuoBookUITests.swift"
+      ]
+    },
+    {
+      "id": "Q271",
+      "criterion": "Prioritize statements with consistent period selection and source drill-down",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Three date-scoped statements and trial balance available with account drill-down where applicable",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookUITests/DuoBookUITests.swift"
+      ]
+    },
+    {
+      "id": "Q272",
+      "criterion": "Separate planning from actuals with clear forecast and scenario labels",
+      "target": "V0.7",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Planning tab presents upcoming payments separately from actual reports",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookUITests/DuoBookUITests.swift"
+      ]
+    },
+    {
+      "id": "Q273",
+      "criterion": "Adapt stacks, sidebars, split views and keyboard flows for iPhone and iPad",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q274",
+      "criterion": "Use independent locale, currency and language, generated symbols and confirmed 支出 and 平衡試算表",
+      "target": "V1.0",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Traditional Chinese covers all compiler-extracted keys and localized PDF labels. Generated symbol conversion and complete localization acceptance remain open",
+      "evidence": [
+        "PROGRESS.md#v10--import-memory-prototype-migration-and-accessibility--2026-12-24",
+        "../DuoBook/Localizable.xcstrings"
+      ],
+      "qualifiedBy": [
+        "Q444"
+      ]
+    },
+    {
+      "id": "Q275",
+      "criterion": "Verify Dynamic Type, VoiceOver, contrast, reduced motion, keyboard, privacy and large amounts",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Simulator checks cover unlock reachability, accessible descriptions and text clipping on the lock screen and Traditional Chinese report menu. Physical VoiceOver and the complete adaptive matrix remain open",
+      "evidence": [
+        "PROGRESS.md#v10--import-memory-prototype-migration-and-accessibility--2026-12-24",
+        "../DuoBookUITests/DuoBookUITests.swift"
+      ]
+    },
+    {
+      "id": "Q276",
+      "criterion": "Use professional minimalist visual hierarchy",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q277",
+      "criterion": "Prototype deep teal with navy, adaptive neutrals and verified contrast",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Provisional target",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q278",
+      "criterion": "Prototype an original D with complementary ledger pages at small sizes",
+      "target": "V0.9",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Provisional target",
+      "state": "Original ledger-page D bundled and reviewed at small size",
+      "evidence": [
+        "PROGRESS.md#v09--release-candidate--2026-12-23",
+        "../DuoBook/Assets.xcassets/AppIcon.appiconset/DuoBook.png"
+      ]
+    },
+    {
+      "id": "Q279",
+      "criterion": "Keep DuoBook in both languages and localize supporting descriptions",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q280",
+      "criterion": "Distinguish income green, expense orange, transfer blue, investment purple, loan indigo, adjustment gray and exchange teal",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q281",
+      "criterion": "Offer US, Taiwan, neutral and monochrome investment conventions with explicit signs",
+      "target": "V0.7",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q282",
+      "criterion": "Present debits and credits neutrally by column",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q283",
+      "criterion": "Separate operational status icons and colors from investment preferences",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q284",
+      "criterion": "Use semantic system typography in English and Traditional Chinese",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q285",
+      "criterion": "Align monetary columns on the trailing edge with monospaced digits",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q286",
+      "criterion": "Allow precision, currency and negative presentation choices without losing exact access",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q287",
+      "criterion": "Restrict localized compact numbers to summaries and chart axes",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q288",
+      "criterion": "Limit native glass primarily to controls and navigation over stable financial surfaces",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q289",
+      "criterion": "Prefer native SwiftUI controls and specialize for financial behavior",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q290",
+      "criterion": "Group related summaries in restrained cards and details in lists or tables",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q291",
+      "criterion": "Select consistent chart types by financial question",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q292",
+      "criterion": "Distinguish actual, estimated, projected and missing values with styles and labels",
+      "target": "V0.7",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q293",
+      "criterion": "Extend charts with precise inspection, drill-down and accessible alternatives",
+      "target": "After V1",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q294",
+      "criterion": "Present hierarchical statements with subtotals, comparisons, dates and reconciliation status",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q295",
+      "criterion": "Default to system appearance with explicit Light and Dark options",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q296",
+      "criterion": "Respect Reduce Motion and reserve animation for meaningful changes",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q297",
+      "criterion": "Offer restrained optional sensory feedback",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q298",
+      "criterion": "Distinguish empty, loading, partial, error, stale and restricted states without false zeros",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q299",
+      "criterion": "Centralize semantic colors, typography and financial formatting",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q300",
+      "criterion": "Maintain a preview gallery across language, size, privacy, contrast and financial states",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q301",
+      "criterion": "Start with creation and add import, restore and isolated exploration as available",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q302",
+      "criterion": "Use one welcome screen with contextual help",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Welcome and single-currency setup verified through relaunch",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookUITests/DuoBookUITests.swift"
+      ]
+    },
+    {
+      "id": "Q303",
+      "criterion": "Isolate resettable fictional demo data from real accounts, backups and sync",
+      "target": "V0.5",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q304",
+      "criterion": "Guide setup through essentials, opening positions and review",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q305",
+      "criterion": "Suggest defaults from device settings with independent confirmation of currency and start date",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q306",
+      "criterion": "Explain base lock before first posting",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q307",
+      "criterion": "Establish opening immediately before normal activity on the chosen start day",
+      "target": "V0.4",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Opening boundary and same-day activity tested in memory",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/OpeningPositionsTests.swift"
+      ]
+    },
+    {
+      "id": "Q308",
+      "criterion": "Seed an editable bilingual personal chart with required system roles",
+      "target": "V0.4",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q309",
+      "criterion": "Map familiar account choices to accounting properties and advanced options",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q310",
+      "criterion": "Allow one initial account with incomplete position disclosure",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q311",
+      "criterion": "Collect opening balances as assets and amounts owed with automatic equity",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Single opening cash position and automatic equity offset verified. Multi-position worksheet pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/OpeningPositionsTests.swift",
+        "../DuoBookTests/WorkspaceWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q312",
+      "criterion": "Consolidate initial opening lines and link subledger initialization",
+      "target": "V0.4",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Consolidated opening entry tested. Subledger initialization pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/OpeningPositionsTests.swift"
+      ]
+    },
+    {
+      "id": "Q313",
+      "criterion": "Treat opening balances as beginning positions excluded from ordinary activity",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Beginning cash and ordinary activity separation tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/OpeningPositionsTests.swift"
+      ]
+    },
+    {
+      "id": "Q314",
+      "criterion": "Track historical or labeled estimated opening FX cost with initial valuation baseline",
+      "target": "V0.6",
+      "owner": "Foreign exchange",
+      "verification": "D/E cross-period replay",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q315",
+      "criterion": "Accept opening investment lots or summarized positions and flag estimated history",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q316",
+      "criterion": "Initialize outstanding principal and remaining schedule without historical reconstruction",
+      "target": "V0.7",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q317",
+      "criterion": "Support omitted accounts through historical opening, documented later adjustment or controlled correction",
+      "target": "V0.4",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q318",
+      "criterion": "Offer a guided first expense with an accounting explanation and distinct practice mode",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q319",
+      "criterion": "Save ordinary entries promptly and review complex, historical or bulk effects",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q320",
+      "criterion": "Undo eligible recent entries through linked reversals",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Linked reversal preserves original entry and updates reports",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/JournalCorrectionTests.swift",
+        "../DuoBookTests/WorkspaceWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q321",
+      "criterion": "Preserve meaningful protected drafts across interruption and offer resume or discard",
+      "target": "V0.5",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q322",
+      "criterion": "Separate historical migration from routine statement imports to avoid overlapping openings",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "A dedicated read-only prototype preview converts supported USD activity into an empty workspace. Representative device-data migration remains open",
+      "evidence": [
+        "PROGRESS.md#v10--import-memory-prototype-migration-and-accessibility--2026-12-24",
+        "DATA_MODEL.md#prototype-migration-contract",
+        "../DuoBookTests/WorkspaceWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q323",
+      "criterion": "Block invalid activation and explicitly acknowledge incomplete migration information",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Prototype activation requires acknowledgment of source assumptions and rejects invalid, stale or overlapping history. Unsupported legacy records are blocked",
+      "evidence": [
+        "PROGRESS.md#v10--import-memory-prototype-migration-and-accessibility--2026-12-24",
+        "DATA_MODEL.md#prototype-migration-contract",
+        "../DuoBookTests/WorkspaceWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q324",
+      "criterion": "Offer dismissible contextual explanations including 平衡試算表",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q325",
+      "criterion": "Offer an optional setup checklist without forcing irrelevant products",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q326",
+      "criterion": "Prefer actual issuer allocations then proportionally allocate ordinary statement balances with deterministic residuals",
+      "target": "V0.7",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Explicit issuer allocation overrides proportional operating and investing allocation",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q327",
+      "criterion": "Keep card debit balance and reclassify excess as receivable for presentation",
+      "target": "V0.7",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Card credit balance preserved and identified in the balance-sheet presentation",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q328",
+      "criterion": "Recognize linked refunds in refund period with separate budget disclosure",
+      "target": "V0.7",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Refund period and receipt link verified. Separate budget disclosure pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q329",
+      "criterion": "Move allocated historical basis between same-currency accounts without realization",
+      "target": "V0.6",
+      "owner": "Foreign exchange",
+      "verification": "D/E cross-period replay",
+      "status": "Confirmed",
+      "state": "Same-currency foreign transfer carries allocated cost without realization",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/OfflineFXTests.swift"
+      ]
+    },
+    {
+      "id": "Q330",
+      "criterion": "Realize FX on foreign spending and value purchase at the transaction rate",
+      "target": "V0.6",
+      "owner": "Foreign exchange",
+      "verification": "D/E cross-period replay",
+      "status": "Confirmed",
+      "state": "Foreign spending uses transaction-rate expense and weighted cash cost",
+      "evidence": [
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "Q331",
+      "criterion": "Consume exact remaining cost on final disposal",
+      "target": "V0.6",
+      "owner": "Foreign exchange",
+      "verification": "D/E cross-period replay",
+      "status": "Confirmed",
+      "state": "Partial and final disposals exhaust the remaining carrying cost",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/OfflineFXTests.swift"
+      ]
+    },
+    {
+      "id": "Q332",
+      "criterion": "Recalculate dependent FX history and review linked corrections with lock checks",
+      "target": "V0.6",
+      "owner": "Foreign exchange",
+      "verification": "D/E cross-period replay",
+      "status": "Confirmed",
+      "state": "Linked correction replay, stale review protection and invalid-history rejection verified. Period locks pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/OfflineFXTests.swift"
+      ]
+    },
+    {
+      "id": "Q333",
+      "criterion": "Reverse asset FX effects for foreign liabilities and realize upon settlement",
+      "target": "V0.6",
+      "owner": "Foreign exchange",
+      "verification": "D/E cross-period replay",
+      "status": "Confirmed",
+      "state": "Opposite liability valuation and base or native cash settlement supported",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/OfflineFXTests.swift"
+      ]
+    },
+    {
+      "id": "Q334",
+      "criterion": "Combine historical realized gains with change in outstanding valuation adjustments",
+      "target": "V0.6",
+      "owner": "Foreign exchange",
+      "verification": "D/E cross-period replay",
+      "status": "Confirmed",
+      "state": "Realized gains and change in outstanding adjustment combined over reporting boundaries",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/OfflineFXTests.swift"
+      ]
+    },
+    {
+      "id": "Q335",
+      "criterion": "Attribute foreign security returns separately and initialize proceeds at recognized disposal value",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q336",
+      "criterion": "Exclude investment gains from regular savings rate",
+      "target": "V0.7",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q337",
+      "criterion": "Show historical price age and flag missing values without inventing zero",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Confirmed",
+      "state": "Missing and earlier investment quotes are identified in the position view",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q338",
+      "criterion": "Reject sales beyond holdings while short selling is unsupported",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Confirmed",
+      "state": "Overselling rejected atomically",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q339",
+      "criterion": "Distinguish confirmed extra principal and recalculate future obligations",
+      "target": "V0.7",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q340",
+      "criterion": "Settle accrued interest, distinguish estimate variance from historical error",
+      "target": "Unscheduled",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q341",
+      "criterion": "Use stable effective order within day, preserve execution order and audit reordering",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q342",
+      "criterion": "Offer explicit reopening or authorized current adjustment with impact preview",
+      "target": "V0.3",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q343",
+      "criterion": "Preserve correction chains and prevent duplicate reversals, cycles and ambiguity",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Correction chains checked during application and read-only auditing",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/JournalCorrectionTests.swift",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/LedgerIntegrityTests.swift"
+      ]
+    },
+    {
+      "id": "Q344",
+      "criterion": "Preserve issued report snapshots and inputs separately from recalculated history",
+      "target": "Unscheduled",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q345",
+      "criterion": "Exclude direct noncash acquisitions from cash totals and disclose separately",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Noncash investing and financing portions excluded and disclosed",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V02ReportingTests.swift"
+      ]
+    },
+    {
+      "id": "Q346",
+      "criterion": "Trace actual cash path for mixed direct financing and cash payments",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Mixed cash and direct financing allocation and gross cash paths tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V02ReportingTests.swift"
+      ]
+    },
+    {
+      "id": "Q347",
+      "criterion": "Show currency effects on cash separately from the three activities",
+      "target": "V0.6",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Currency effect on cash is reported separately and reconciled across the year boundary",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/OfflineFXTests.swift"
+      ]
+    },
+    {
+      "id": "Q348",
+      "criterion": "Allocate minor units by largest remainder with stable tie-breaking",
+      "target": "V0.1",
+      "owner": "FinancialCore",
+      "verification": "Exact numeric unit cases",
+      "status": "Confirmed",
+      "state": "Stable minor-unit allocation tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialCoreTests/RoundingTests.swift"
+      ]
+    },
+    {
+      "id": "Q349",
+      "criterion": "Reject overflow, invalid rates and unsupported precision, mark invalid ratios unavailable",
+      "target": "V0.1",
+      "owner": "FinancialCore",
+      "verification": "Exact numeric unit cases",
+      "status": "Confirmed",
+      "state": "Journal total overflow tested. Other checks pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/JournalEntryTests.swift"
+      ]
+    },
+    {
+      "id": "Q350",
+      "criterion": "Block release on failed mandatory accounting invariants",
+      "target": "V0.1",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Mandatory V0.1 ledger invariant suite passed",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V01AcceptanceTests.swift"
+      ]
+    },
+    {
+      "id": "Q351",
+      "criterion": "Use Swift Testing for new domain and integration tests with XCTest for suitable tooling",
+      "target": "V0.1",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q352",
+      "criterion": "Concentrate tests in domain and integration layers, use UI automation for UI-specific risks",
+      "target": "V0.1",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q353",
+      "criterion": "Write failing tests before financial rules and regression fixes",
+      "target": "V0.1",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q354",
+      "criterion": "Keep permanent independent Dataset A with exact balances and statements",
+      "target": "V0.2",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Dataset A exact ledger balances and statement totals verified",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V01AcceptanceTests.swift",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V02ReportingTests.swift"
+      ]
+    },
+    {
+      "id": "Q355",
+      "criterion": "Maintain focused A–P datasets and combined scenarios as domains arrive",
+      "target": "V0.2",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q356",
+      "criterion": "Verify against independently established values rather than production calculators",
+      "target": "V0.1",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q357",
+      "criterion": "Verify invariants after each small fixture operation and large-run checkpoints",
+      "target": "V0.1",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Cash and integrity verified after each Dataset A commit",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V01AcceptanceTests.swift"
+      ]
+    },
+    {
+      "id": "Q358",
+      "criterion": "Generate valid and invalid inputs with native Swift generators",
+      "target": "V0.1",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q359",
+      "criterion": "Record seed, generator version, state and minimal failing sequence",
+      "target": "V0.1",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q360",
+      "criterion": "Compare equivalent transformations on explicitly invariant outputs",
+      "target": "V0.1",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q361",
+      "criterion": "Test zero, limits, overflow, unsupported fractions and invalid denominators",
+      "target": "V0.1",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q362",
+      "criterion": "Parameterize currency precision across JPY, USD, TWD and KWD",
+      "target": "V0.1",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Precision matrix passed",
+      "evidence": [
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "Q363",
+      "criterion": "Require exact money and define tolerance only for analytical approximation",
+      "target": "V0.1",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q364",
+      "criterion": "Exercise real in-memory and disk-backed SwiftData",
+      "target": "V0.3",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q365",
+      "criterion": "Save, close, reopen and compare identity, dates, order, amounts, audit and reports",
+      "target": "V0.3",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Disk journal, audit, balances and sample reports verified after reopen",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SwiftDataLedgerRepositoryTests.swift"
+      ]
+    },
+    {
+      "id": "Q366",
+      "criterion": "Inject failures through acknowledgment and check durable state with fresh reads",
+      "target": "V0.3",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Before-save rollback and after-save acknowledgment failure verified",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SwiftDataLedgerRepositoryTests.swift"
+      ]
+    },
+    {
+      "id": "Q367",
+      "criterion": "Preserve synthetic migration fixtures for prototype and released schemas",
+      "target": "V0.3",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Synthetic package V1 to V2 fixtures verified. Prototype migration fixture pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SwiftDataLedgerRepositoryTests.swift"
+      ]
+    },
+    {
+      "id": "Q368",
+      "criterion": "Compare incremental historical effects against chronological replay",
+      "target": "V0.6",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q369",
+      "criterion": "Simulate reordering, duplication, interruption and conflicts before CloudKit validation",
+      "target": "After V1",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q370",
+      "criterion": "Test valid, corrupt, incompatible, interrupted and wrong-password restores",
+      "target": "V0.5",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q371",
+      "criterion": "Automate essential UI journeys where unit tests cannot establish behavior",
+      "target": "V0.4",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Simulator journey covers setup, accounts, drafts, reports and relaunch",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookUITests/DuoBookUITests.swift"
+      ]
+    },
+    {
+      "id": "Q372",
+      "criterion": "Test representative language, size, contrast, privacy, data and connectivity combinations",
+      "target": "V0.4",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q373",
+      "criterion": "Stage local, pull request, nightly and release verification by suite",
+      "target": "V0.1",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q374",
+      "criterion": "Track module coverage targets alongside mandatory behavioral verification",
+      "target": "V0.1",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Provisional target",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q375",
+      "criterion": "Link stable Q IDs to acceptance and retain a regression test for each accounting defect",
+      "target": "V0.1",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q376",
+      "criterion": "Design for 30 years without deleting history or replacing ledgers",
+      "target": "V0.9",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Synthetic approximately 30-year journal used for statement scale checks. Long-term durable usage pending",
+      "evidence": [
+        "PROGRESS.md#v09--release-candidate--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/ReleaseCandidateBenchmarks.swift"
+      ]
+    },
+    {
+      "id": "Q377",
+      "criterion": "Use 1k, 25k, 100k and 500k entries with 100k as primary benchmark",
+      "target": "V0.9",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Provisional target",
+      "state": "Exact statements verified for 1k, 25k, 100k and 500k entries on an optimized Mac host",
+      "evidence": [
+        "PROGRESS.md#v09--release-candidate--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/ReleaseCandidateBenchmarks.swift"
+      ]
+    },
+    {
+      "id": "Q378",
+      "criterion": "Benchmark large quote, FX, lot, loan and security histories independently",
+      "target": "V0.9",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Provisional target",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q379",
+      "criterion": "Measure provisional interactive p95 targets on agreed physical hardware in optimized builds",
+      "target": "V0.9",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Provisional target",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q380",
+      "criterion": "Measure cold and repeat calculation latency with local data",
+      "target": "V0.9",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Provisional target",
+      "state": "First and repeat host statement timings recorded. Physical timings remain open",
+      "evidence": [
+        "PROGRESS.md#v09--release-candidate--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/ReleaseCandidateBenchmarks.swift"
+      ]
+    },
+    {
+      "id": "Q381",
+      "criterion": "Offer progress and cancellation at safe checkpoints",
+      "target": "V0.4",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q382",
+      "criterion": "Page by stable date, sequence and ID starting with 50 records",
+      "target": "V0.4",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q383",
+      "criterion": "Fetch bounded dashboard summaries and 5–10 recent transactions",
+      "target": "V0.4",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q384",
+      "criterion": "Aggregate postings once and roll up hierarchy afterward",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Single journal pass and child-first rollups tested",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/BalanceAggregationTests.swift"
+      ]
+    },
+    {
+      "id": "Q385",
+      "criterion": "Apply supported filters, limits and ordering in persistence",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q386",
+      "criterion": "Measure index effects on reads and writes",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q387",
+      "criterion": "Introduce rebuildable monthly balance snapshots only after profiling",
+      "target": "Unscheduled",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q388",
+      "criterion": "Invalidate downstream affected checkpoints from the changed effective order",
+      "target": "Unscheduled",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q389",
+      "criterion": "Version specialized checkpoints by dependencies, date and policy",
+      "target": "Unscheduled",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q390",
+      "criterion": "Allow safe eviction of memory and persistent caches while preserving authoritative records",
+      "target": "Unscheduled",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q391",
+      "criterion": "Stream a 100k-row acceptance import with bounded memory",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "The file-picker import streams the source in 64 KiB chunks. The optimized 100k host fixture passes the 250 MB end-to-end peak RSS gate. Physical-device acceptance remains open",
+      "evidence": [
+        "PROGRESS.md#v10--streamed-statement-imports--2026-12-25",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/ReleaseCandidateBenchmarks.swift"
+      ]
+    },
+    {
+      "id": "Q392",
+      "criterion": "Tune staging batches from 500 while keeping operation commits intact",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Provisional target",
+      "state": "Approved commits limited to 500 decisions with atomic rollback. Device tuning pending",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q393",
+      "criterion": "Resume verified import sessions preserving mapping and operation IDs",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Pending sessions, mapping snapshots and stable row identities survive disk reopen and full recovery",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q394",
+      "criterion": "Profile peak and retained memory against provisional budgets",
+      "target": "V0.9",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Provisional target",
+      "state": "The isolated optimized 100k benchmark enforces a 250 MB host peak RSS budget through reopen. Physical-device peak and retained memory remain open",
+      "evidence": [
+        "PROGRESS.md#v10--streamed-statement-imports--2026-12-25",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/ReleaseCandidateBenchmarks.swift"
+      ]
+    },
+    {
+      "id": "Q395",
+      "criterion": "Keep original documents protected and load on demand with disposable thumbnails",
+      "target": "Unscheduled",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q396",
+      "criterion": "Remove expired temporary data and obsolete caches without losing authoritative records",
+      "target": "V0.5",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q397",
+      "criterion": "Preflight space and recover safely from actual low-storage failures",
+      "target": "V0.5",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q398",
+      "criterion": "Verify durable checkpoints before resuming interrupted operations",
+      "target": "V0.5",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q399",
+      "criterion": "Instrument timings, memory, queues and integrity checks without financial content",
+      "target": "V0.9",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Opt-in harness reports synthetic timing, row counts and integrity assertions. Production instrumentation pending",
+      "evidence": [
+        "PROGRESS.md#v09--release-candidate--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/ReleaseCandidateBenchmarks.swift"
+      ]
+    },
+    {
+      "id": "Q400",
+      "criterion": "Investigate repeat degradation above 10%, review above 20%, block correctness regressions",
+      "target": "V0.9",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Provisional target",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q401",
+      "criterion": "Begin with checked accounting logic and automated tests before UI expansion",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q402",
+      "criterion": "Keep each increment independently demonstrable and buildable",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q403",
+      "criterion": "Distinguish engineering MVP, personal beta and public release",
+      "target": "V0.4",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q404",
+      "criterion": "Deliver currency, money, rates, rounding, dates, periods and typed identities",
+      "target": "V0.1",
+      "owner": "FinancialCore",
+      "verification": "Exact numeric unit cases",
+      "status": "Confirmed",
+      "state": "FinancialCore primitives tested",
+      "evidence": [
+        "PROGRESS.md"
+      ],
+      "qualifiedBy": [
+        "Q406"
+      ]
+    },
+    {
+      "id": "Q405",
+      "criterion": "Implement validated single-currency in-memory ledger and integrity checks",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "V0.1 in-memory ledger and integrity accepted",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/InMemoryLedgerTests.swift",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/LedgerIntegrityTests.swift",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V01AcceptanceTests.swift"
+      ]
+    },
+    {
+      "id": "Q406",
+      "criterion": "Reject mixed-currency operations in V0.1 while supporting separate USD and TWD ledgers",
+      "target": "V0.1",
+      "owner": "LedgerDomain",
+      "verification": "Posting and invariant tests",
+      "status": "Confirmed",
+      "state": "Separate USD and TWD books accepted. Mixed-currency activity rejected in both",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/LedgerDomainTests/PostingTests.swift",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V01AcceptanceTests.swift"
+      ]
+    },
+    {
+      "id": "Q407",
+      "criterion": "Implement all three statements before complete transaction UI",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Three single-currency statements verified in DuoBookKit",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V02ReportingTests.swift"
+      ]
+    },
+    {
+      "id": "Q408",
+      "criterion": "Deliver journal, ledger and trial balance APIs",
+      "target": "V0.2",
+      "owner": "FinancialReporting",
+      "verification": "Independent statements A/B",
+      "status": "Confirmed",
+      "state": "Journal, account ledger and trial balance APIs verified",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V02ReportingTests.swift"
+      ]
+    },
+    {
+      "id": "Q409",
+      "criterion": "Require Dataset A and compound and invalid cases at V0.2",
+      "target": "V0.2",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Dataset A, compound activity and invalid reporting cases passed",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/FinancialReportingTests/V02ReportingTests.swift"
+      ]
+    },
+    {
+      "id": "Q410",
+      "criterion": "Deliver local atomic persistence and migration fixtures with sync disabled",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Package local atomic storage and synthetic migration verified with sync disabled",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SwiftDataLedgerRepositoryTests.swift"
+      ]
+    },
+    {
+      "id": "Q411",
+      "criterion": "Preserve prototype, verify synthetic migration before real data and activate after checks",
+      "target": "V0.3",
+      "owner": "Persistence",
+      "verification": "Disk round trip and fault injection",
+      "status": "Confirmed",
+      "state": "Prototype remains accessible alongside the new store. Prototype conversion pending",
+      "evidence": [
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "Q412",
+      "criterion": "Deliver welcome, home, accounts, transactions, forms, journal editor, reports and settings",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Local workspace screens, journal and report journey verified",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookUITests/DuoBookUITests.swift"
+      ]
+    },
+    {
+      "id": "Q413",
+      "criterion": "Show four functional tabs until Planning works",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Home, Accounts, Transactions and Reports tabs available",
+      "evidence": [
+        "PROGRESS.md",
+        "../DuoBookUITests/DuoBookUITests.swift"
+      ]
+    },
+    {
+      "id": "Q414",
+      "criterion": "Start with native controls, brand accent, accessibility and basic charts",
+      "target": "V0.4",
+      "owner": "SwiftUI",
+      "verification": "Preview and journey review",
+      "status": "Confirmed",
+      "state": "Native controls and basic income chart delivered. Accessibility acceptance pending",
+      "evidence": [
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "Q415",
+      "criterion": "Require protected storage, authentication, corrections, CSV export and verified encrypted recovery before sole use",
+      "target": "V0.5",
+      "owner": "Security and recovery",
+      "verification": "O restore and device checks",
+      "status": "Confirmed",
+      "state": "Implementation and automated recovery verified. Physical checks before personal beta pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/LedgerRecoveryTests.swift"
+      ]
+    },
+    {
+      "id": "Q416",
+      "criterion": "Evaluate alongside existing records for two complete monthly reconciliations",
+      "target": "V0.5",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q417",
+      "criterion": "Require full offline FX by V1 including liabilities and cash effects, defer online rates",
+      "target": "V0.6",
+      "owner": "Foreign exchange",
+      "verification": "D/E cross-period replay",
+      "status": "Confirmed",
+      "state": "Offline USD and TWD cash and foreign principal delivered. Later debt schedules and external rates pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/OfflineFXTests.swift"
+      ]
+    },
+    {
+      "id": "Q418",
+      "criterion": "Verify cross-year 2000 then 1000 net gain, 3000 cumulative and zero remaining basis",
+      "target": "V0.6",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "2,000 then 1,000 TWD FX and cash effects, 3,000 cumulative, and zero remaining basis verified",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/OfflineFXTests.swift"
+      ]
+    },
+    {
+      "id": "Q419",
+      "criterion": "Prioritize stocks, ETFs, dividends, splits, transfers and manual prices, defer specialized funds, bonds, advanced actions, XIRR and live quotes",
+      "target": "V0.7",
+      "owner": "Investments",
+      "verification": "F/G lot reconciliation",
+      "status": "Confirmed",
+      "state": "Book-currency stocks, ETFs, splits, trades, transfers, dividends and manual quotes verified",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ],
+      "qualifiedBy": [
+        "Q56",
+        "Q65",
+        "Q70"
+      ]
+    },
+    {
+      "id": "Q420",
+      "criterion": "Prioritize card workflows, principal and interest, fixed schedules and actuals, defer complex schedules and refinancing assistant",
+      "target": "V0.7",
+      "owner": "Liabilities",
+      "verification": "C/H payment fixtures",
+      "status": "Confirmed",
+      "state": "Basic card and fixed-payment loan workflows verified. Advanced schedules and matching pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q421",
+      "criterion": "Deliver basic monthly and annual budgets, alerts, goals, virtual allocation, recurrence and upcoming payments",
+      "target": "V0.7",
+      "owner": "Planning",
+      "verification": "M plan isolation",
+      "status": "Confirmed",
+      "state": "Category budgets, virtual goals, explicit recurrence and Planning delivered. Notifications pending",
+      "evidence": [
+        "PROGRESS.md",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/SpecializedWorkflowTests.swift"
+      ]
+    },
+    {
+      "id": "Q422",
+      "criterion": "Require staged CSV and TSV, reusable mapping, matching, rules, reconciliation, exports and verified backup",
+      "target": "V0.8",
+      "owner": "Import and reconciliation",
+      "verification": "L/N statement comparison",
+      "status": "Confirmed",
+      "state": "Core portability workflows have automated coverage. See scale, matching and migration limits in milestone log",
+      "evidence": [
+        "PROGRESS.md#v08--portability--2026-12-23",
+        "../Packages/DuoBookKit/Tests/DuoBookPersistenceTests/PortabilityTests.swift"
+      ]
+    },
+    {
+      "id": "Q423",
+      "criterion": "Ship local-only with portable migration and postpone production synchronization",
+      "target": "V1.0",
+      "owner": "Sync",
+      "verification": "P multi-store simulation",
+      "status": "Confirmed",
+      "state": "Local-only candidate supports portable ledger recovery. Independent physical recovery and prototype migration remain open",
+      "evidence": [
+        "PROGRESS.md#v10--public-release-preparation--2026-12-24"
+      ]
+    },
+    {
+      "id": "Q424",
+      "criterion": "Require correctness, recovery, bilingual adaptive accessibility, security and validated physical performance evidence",
+      "target": "V0.9",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "Local 1.0.0 archive, simulator accessibility audits and synthetic migration evidence are available. Signing, physical evidence and complete bilingual accessibility acceptance remain open",
+      "evidence": [
+        "PROGRESS.md#v10--import-memory-prototype-migration-and-accessibility--2026-12-24",
+        "PROGRESS.md#v10--public-release-preparation--2026-12-24"
+      ]
+    },
+    {
+      "id": "Q425",
+      "criterion": "Schedule by acceptance, estimate after foundational and persistence evidence",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q426",
+      "criterion": "Preserve bundle, signing and project history, technical PersonalAccounting name superseded by Q451",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Partially superseded",
+      "state": "Pending verification",
+      "evidence": [],
+      "qualifiedBy": [
+        "Q431",
+        "Q451"
+      ]
+    },
+    {
+      "id": "Q427",
+      "criterion": "Align app, tests and package to iOS 26+, Swift 6 mode, toolchain 6.2+, strict concurrency",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "App, tests and package aligned",
+      "evidence": [
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "Q428",
+      "criterion": "Stabilize build and preserve working features throughout migration",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Simulator baseline verified",
+      "evidence": [
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "Q429",
+      "criterion": "Introduce one local DuoBookKit package with corresponding test targets",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Package structure verified",
+      "evidence": [
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "Q430",
+      "criterion": "Enforce inward package dependencies and explicit direct imports",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Direct dependency build passed",
+      "evidence": [
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "Q431",
+      "criterion": "Use DuoBook feature directories, package domain directories and repository documentation",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": [],
+      "qualifiedBy": [
+        "Q451"
+      ]
+    },
+    {
+      "id": "Q432",
+      "criterion": "Separate significant Swift types into individual files",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q433",
+      "criterion": "Include Q references in tasks, tests and significant change rationale",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q434",
+      "criterion": "Define acceptance, test, implement, refactor, regress and document each financial increment",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q435",
+      "criterion": "Limit each change to a coherent independently reviewable responsibility",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q436",
+      "criterion": "Apply the engineering Definition of Done including applicable lint, builds and regression tests",
+      "target": "V0.1",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "V0.1 build and regression evidence recorded",
+      "evidence": [
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "Q437",
+      "criterion": "Use short-lived focused branches from stable main",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q438",
+      "criterion": "Inventory and preserve existing staged, unstaged and untracked work",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q439",
+      "criterion": "Use scoped Conventional Commits with Q references when useful",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q440",
+      "criterion": "Tag milestones only after acceptance evidence",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q441",
+      "criterion": "Keep engineering specifications and history in repository Markdown",
+      "target": "Spec v1.0",
+      "owner": "Application",
+      "verification": "Document review",
+      "status": "Confirmed",
+      "state": "Documented",
+      "evidence": [
+        "../README.md"
+      ]
+    },
+    {
+      "id": "Q442",
+      "criterion": "Preserve all 450 interview decisions and five follow-ups including revisions and unresolved details",
+      "target": "Spec v1.0",
+      "owner": "Application",
+      "verification": "Document review",
+      "status": "Confirmed",
+      "state": "Documented",
+      "evidence": [
+        "requirements.json"
+      ],
+      "qualifiedBy": [
+        "Q452"
+      ]
+    },
+    {
+      "id": "Q443",
+      "criterion": "Record major choices as ADRs with rationale, alternatives and verification",
+      "target": "Spec v1.0",
+      "owner": "Application",
+      "verification": "Document review",
+      "status": "Confirmed",
+      "state": "Documented",
+      "evidence": [
+        "adr/README.md"
+      ]
+    },
+    {
+      "id": "Q444",
+      "criterion": "Use American English engineering material with bilingual glossary, application and user manuals",
+      "target": "Spec v1.0",
+      "owner": "SwiftUI",
+      "verification": "Document review",
+      "status": "Confirmed",
+      "state": "English and Taiwan Traditional Chinese guides and application catalog delivered. Localization review remains open",
+      "evidence": [
+        "PROGRESS.md#v10--public-release-preparation--2026-12-24",
+        "USER_GUIDE.md",
+        "USER_GUIDE.zh-Hant.md"
+      ]
+    },
+    {
+      "id": "Q445",
+      "criterion": "Extend the engineering guide with concise financial rules and links",
+      "target": "Spec v1.0",
+      "owner": "Application",
+      "verification": "Document review",
+      "status": "Confirmed",
+      "state": "Documented",
+      "evidence": [
+        "../AGENTS.md"
+      ]
+    },
+    {
+      "id": "Q446",
+      "criterion": "Specify V0.1 work in M01–M18 order with acceptance criteria",
+      "target": "Spec v1.0",
+      "owner": "Application",
+      "verification": "Document review",
+      "status": "Confirmed",
+      "state": "M01–M18 engineering acceptance recorded",
+      "evidence": [
+        "ROADMAP.md",
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "Q447",
+      "criterion": "Report affected files, requirements, implementation, tests, limitations and next step per task",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Pending verification",
+      "evidence": []
+    },
+    {
+      "id": "Q448",
+      "criterion": "Review milestone acceptance evidence before advancing",
+      "target": "V0.1",
+      "owner": "Quality engineering",
+      "verification": "Release evidence review",
+      "status": "Confirmed",
+      "state": "V0.1 engineering sign-off recorded. V0.2 gates remain pending",
+      "evidence": [
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "Q449",
+      "criterion": "Guide future sessions through scope, status, inspection, implementation and verification",
+      "target": "Spec v1.0",
+      "owner": "Application",
+      "verification": "Document review",
+      "status": "Confirmed",
+      "state": "Documented",
+      "evidence": [
+        "../AGENTS.md"
+      ]
+    },
+    {
+      "id": "Q450",
+      "criterion": "Establish the permanent specification and resolve contradictions before production implementation",
+      "target": "Spec v1.0",
+      "owner": "Application",
+      "verification": "Document review",
+      "status": "Confirmed",
+      "state": "Documented",
+      "evidence": [
+        "PROGRESS.md"
+      ],
+      "qualifiedBy": [
+        "Q451",
+        "Q452",
+        "Q453",
+        "Q454",
+        "Q455"
+      ]
+    },
+    {
+      "id": "Q451",
+      "criterion": "Rename project, target, module, entry point, test targets and directories to DuoBook while preserving root, bundle ID, signing, data and Git history",
+      "target": "V0.1",
+      "owner": "Application",
+      "verification": "Workflow or design review",
+      "status": "Confirmed",
+      "state": "Simulator baseline verified",
+      "evidence": [
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "Q452",
+      "criterion": "Generate Markdown requirements and traceability from structured JSON",
+      "target": "Spec v1.0",
+      "owner": "Application",
+      "verification": "Document review",
+      "status": "Confirmed",
+      "state": "Documented",
+      "evidence": [
+        "generate.py"
+      ]
+    },
+    {
+      "id": "Q453",
+      "criterion": "Version approved specification v1.0 independently of application versions",
+      "target": "Spec v1.0",
+      "owner": "Application",
+      "verification": "Document review",
+      "status": "Confirmed",
+      "state": "Documented",
+      "evidence": [
+        "PRODUCT.md"
+      ]
+    },
+    {
+      "id": "Q454",
+      "criterion": "Use ACCOUNTING.md as the authoritative financial algorithm reference",
+      "target": "Spec v1.0",
+      "owner": "LedgerDomain",
+      "verification": "Document review",
+      "status": "Confirmed",
+      "state": "Documented",
+      "evidence": [
+        "ACCOUNTING.md"
+      ]
+    },
+    {
+      "id": "Q455",
+      "criterion": "Maintain PROGRESS.md with verified state after each milestone",
+      "target": "Spec v1.0",
+      "owner": "Application",
+      "verification": "Document review",
+      "status": "Confirmed",
+      "state": "Documented",
+      "evidence": [
+        "PROGRESS.md"
+      ]
+    }
+  ]
+}

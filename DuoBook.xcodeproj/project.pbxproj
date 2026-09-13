@@ -1,0 +1,780 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 70;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1A0001012C00000000000001 /* DuoBookApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000012C00000000000001 /* DuoBookApp.swift */; };
+		1A0001022C00000000000001 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000022C00000000000001 /* Models.swift */; };
+		1A0001032C00000000000001 /* AccountingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000032C00000000000001 /* AccountingStore.swift */; };
+		1A0001042C00000000000001 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000042C00000000000001 /* ContentView.swift */; };
+		1A0001052C00000000000001 /* EntrySheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000052C00000000000001 /* EntrySheets.swift */; };
+		1A0001062C00000000000001 /* Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000062C00000000000001 /* Formatting.swift */; };
+		1A0001072C00000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A0000072C00000000000001 /* Assets.xcassets */; };
+		1A00010A2C00000000000001 /* LedgerWorkspaceModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000A2C00000000000001 /* LedgerWorkspaceModel.swift */; };
+		1A00010B2C00000000000001 /* WorkspaceInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000B2C00000000000001 /* WorkspaceInput.swift */; };
+		1A00010C2C00000000000001 /* WorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000C2C00000000000001 /* WorkspaceView.swift */; };
+		1A00010D2C00000000000001 /* WorkspaceAccountsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000D2C00000000000001 /* WorkspaceAccountsView.swift */; };
+		1A00010E2C00000000000001 /* WorkspaceTransactionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000E2C00000000000001 /* WorkspaceTransactionsView.swift */; };
+		1A00010F2C00000000000001 /* WorkspaceEntryForms.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000F2C00000000000001 /* WorkspaceEntryForms.swift */; };
+		1A0001102C00000000000001 /* WorkspaceReportsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0010102C00000000000001 /* WorkspaceReportsView.swift */; };
+		1A0011212C00000000000001 /* LedgerAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0010212C00000000000001 /* LedgerAccess.swift */; };
+		1A0011222C00000000000001 /* PrivacyCover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0010222C00000000000001 /* PrivacyCover.swift */; };
+		1A0011232C00000000000001 /* LedgerDataSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0010232C00000000000001 /* LedgerDataSettings.swift */; };
+		1A0011312C00000000000001 /* WorkspaceFXForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0010312C00000000000001 /* WorkspaceFXForm.swift */; };
+		1A0011412C00000000000001 /* WorkspacePlanningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0010412C00000000000001 /* WorkspacePlanningView.swift */; };
+		1A0011422C00000000000001 /* WorkspacePlans.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0010422C00000000000001 /* WorkspacePlans.swift */; };
+		1A0011432C00000000000001 /* WorkspaceInvestments.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0010432C00000000000001 /* WorkspaceInvestments.swift */; };
+		1A0011442C00000000000001 /* WorkspaceDebts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0010442C00000000000001 /* WorkspaceDebts.swift */; };
+		1A0011452C00000000000001 /* WorkspacePortabilityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0010452C00000000000001 /* WorkspacePortabilityView.swift */; };
+		1A0011462C00000000000001 /* WorkspaceReconciliationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0010462C00000000000001 /* WorkspaceReconciliationView.swift */; };
+		1A0011502C00000000000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1A0010502C00000000000001 /* PrivacyInfo.xcprivacy */; };
+		1A0011512C00000000000001 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 1A0010512C00000000000001 /* Localizable.xcstrings */; };
+		1A0011522C00000000000001 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 1A0010522C00000000000001 /* InfoPlist.xcstrings */; };
+		1A0011532C00000000000001 /* PrototypeMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0010532C00000000000001 /* PrototypeMigration.swift */; };
+		DB0000000000000000000012 /* FinancialCore in Frameworks */ = {isa = PBXBuildFile; productRef = DB0000000000000000000011 /* FinancialCore */; };
+		DB0000000000000000000022 /* DuoBookApplication in Frameworks */ = {isa = PBXBuildFile; productRef = DB0000000000000000000021 /* DuoBookApplication */; };
+		DB0000000000000000000032 /* DuoBookPersistence in Frameworks */ = {isa = PBXBuildFile; productRef = DB0000000000000000000031 /* DuoBookPersistence */; };
+		DB0000000000000000000042 /* LedgerDomain in Frameworks */ = {isa = PBXBuildFile; productRef = DB0000000000000000000041 /* LedgerDomain */; };
+		DB0000000000000000000052 /* FinancialCore in Frameworks */ = {isa = PBXBuildFile; productRef = DB0000000000000000000011 /* FinancialCore */; };
+		DB0000000000000000000062 /* LedgerDomain in Frameworks */ = {isa = PBXBuildFile; productRef = DB0000000000000000000041 /* LedgerDomain */; };
+		DB0000000000000000000072 /* FinancialReporting in Frameworks */ = {isa = PBXBuildFile; productRef = DB0000000000000000000071 /* FinancialReporting */; };
+		DB0000000000000000000082 /* DuoBookApplication in Frameworks */ = {isa = PBXBuildFile; productRef = DB0000000000000000000021 /* DuoBookApplication */; };
+		DB0000000000000000000092 /* FinancialReporting in Frameworks */ = {isa = PBXBuildFile; productRef = DB0000000000000000000071 /* FinancialReporting */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		949E89D630C956D200E7E70E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A0000402C00000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1A0000302C00000000000001;
+			remoteInfo = DuoBook;
+		};
+		949E89E530C9579D00E7E70E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A0000402C00000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1A0000302C00000000000001;
+			remoteInfo = DuoBook;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1A0000012C00000000000001 /* DuoBookApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuoBookApp.swift; sourceTree = "<group>"; };
+		1A0000022C00000000000001 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		1A0000032C00000000000001 /* AccountingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountingStore.swift; sourceTree = "<group>"; };
+		1A0000042C00000000000001 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		1A0000052C00000000000001 /* EntrySheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntrySheets.swift; sourceTree = "<group>"; };
+		1A0000062C00000000000001 /* Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatting.swift; sourceTree = "<group>"; };
+		1A0000072C00000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		1A0000082C00000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		1A0000092C00000000000001 /* DuoBook.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DuoBook.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A00000A2C00000000000001 /* LedgerWorkspaceModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerWorkspaceModel.swift; sourceTree = "<group>"; };
+		1A00000B2C00000000000001 /* WorkspaceInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceInput.swift; sourceTree = "<group>"; };
+		1A00000C2C00000000000001 /* WorkspaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceView.swift; sourceTree = "<group>"; };
+		1A00000D2C00000000000001 /* WorkspaceAccountsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceAccountsView.swift; sourceTree = "<group>"; };
+		1A00000E2C00000000000001 /* WorkspaceTransactionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceTransactionsView.swift; sourceTree = "<group>"; };
+		1A00000F2C00000000000001 /* WorkspaceEntryForms.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceEntryForms.swift; sourceTree = "<group>"; };
+		1A0010102C00000000000001 /* WorkspaceReportsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceReportsView.swift; sourceTree = "<group>"; };
+		1A0010212C00000000000001 /* LedgerAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerAccess.swift; sourceTree = "<group>"; };
+		1A0010222C00000000000001 /* PrivacyCover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyCover.swift; sourceTree = "<group>"; };
+		1A0010232C00000000000001 /* LedgerDataSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerDataSettings.swift; sourceTree = "<group>"; };
+		1A0010312C00000000000001 /* WorkspaceFXForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceFXForm.swift; sourceTree = "<group>"; };
+		1A0010412C00000000000001 /* WorkspacePlanningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspacePlanningView.swift; sourceTree = "<group>"; };
+		1A0010422C00000000000001 /* WorkspacePlans.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspacePlans.swift; sourceTree = "<group>"; };
+		1A0010432C00000000000001 /* WorkspaceInvestments.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceInvestments.swift; sourceTree = "<group>"; };
+		1A0010442C00000000000001 /* WorkspaceDebts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceDebts.swift; sourceTree = "<group>"; };
+		1A0010452C00000000000001 /* WorkspacePortabilityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspacePortabilityView.swift; sourceTree = "<group>"; };
+		1A0010462C00000000000001 /* WorkspaceReconciliationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceReconciliationView.swift; sourceTree = "<group>"; };
+		1A0010502C00000000000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		1A0010512C00000000000001 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		1A0010522C00000000000001 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		1A0010532C00000000000001 /* PrototypeMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrototypeMigration.swift; sourceTree = "<group>"; };
+		949E89D230C956D200E7E70E /* DuoBookTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DuoBookTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		949E89E130C9579D00E7E70E /* DuoBookUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DuoBookUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		949E89D330C956D200E7E70E /* DuoBookTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = DuoBookTests; sourceTree = "<group>"; };
+		949E89E230C9579D00E7E70E /* DuoBookUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = DuoBookUITests; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1A0000102C00000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DB0000000000000000000012 /* FinancialCore in Frameworks */,
+				DB0000000000000000000022 /* DuoBookApplication in Frameworks */,
+				DB0000000000000000000062 /* LedgerDomain in Frameworks */,
+				DB0000000000000000000072 /* FinancialReporting in Frameworks */,
+				DB0000000000000000000032 /* DuoBookPersistence in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		949E89CF30C956D200E7E70E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DB0000000000000000000052 /* FinancialCore in Frameworks */,
+				DB0000000000000000000082 /* DuoBookApplication in Frameworks */,
+				DB0000000000000000000092 /* FinancialReporting in Frameworks */,
+				DB0000000000000000000042 /* LedgerDomain in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		949E89DE30C9579D00E7E70E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1A0000202C00000000000001 = {
+			isa = PBXGroup;
+			children = (
+				1A0000212C00000000000001 /* DuoBook */,
+				949E89D330C956D200E7E70E /* DuoBookTests */,
+				949E89E230C9579D00E7E70E /* DuoBookUITests */,
+				1A0000222C00000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1A0000212C00000000000001 /* DuoBook */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000012C00000000000001 /* DuoBookApp.swift */,
+				1A0000022C00000000000001 /* Models.swift */,
+				1A0000032C00000000000001 /* AccountingStore.swift */,
+				1A0000042C00000000000001 /* ContentView.swift */,
+				1A0000052C00000000000001 /* EntrySheets.swift */,
+				1A0000062C00000000000001 /* Formatting.swift */,
+				1A00000A2C00000000000001 /* LedgerWorkspaceModel.swift */,
+				1A00000B2C00000000000001 /* WorkspaceInput.swift */,
+				1A00000C2C00000000000001 /* WorkspaceView.swift */,
+				1A0010412C00000000000001 /* WorkspacePlanningView.swift */,
+				1A0010422C00000000000001 /* WorkspacePlans.swift */,
+				1A0010432C00000000000001 /* WorkspaceInvestments.swift */,
+				1A0010442C00000000000001 /* WorkspaceDebts.swift */,
+				1A0010452C00000000000001 /* WorkspacePortabilityView.swift */,
+				1A0010462C00000000000001 /* WorkspaceReconciliationView.swift */,
+				1A0010312C00000000000001 /* WorkspaceFXForm.swift */,
+				1A00000D2C00000000000001 /* WorkspaceAccountsView.swift */,
+				1A00000E2C00000000000001 /* WorkspaceTransactionsView.swift */,
+				1A00000F2C00000000000001 /* WorkspaceEntryForms.swift */,
+				1A0010102C00000000000001 /* WorkspaceReportsView.swift */,
+				1A0010212C00000000000001 /* LedgerAccess.swift */,
+				1A0010222C00000000000001 /* PrivacyCover.swift */,
+				1A0010532C00000000000001 /* PrototypeMigration.swift */,
+				1A0010232C00000000000001 /* LedgerDataSettings.swift */,
+				1A0000072C00000000000001 /* Assets.xcassets */,
+				1A0010502C00000000000001 /* PrivacyInfo.xcprivacy */,
+				1A0010512C00000000000001 /* Localizable.xcstrings */,
+				1A0010522C00000000000001 /* InfoPlist.xcstrings */,
+				1A0000082C00000000000001 /* Info.plist */,
+			);
+			path = DuoBook;
+			sourceTree = "<group>";
+		};
+		1A0000222C00000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000092C00000000000001 /* DuoBook.app */,
+				949E89D230C956D200E7E70E /* DuoBookTests.xctest */,
+				949E89E130C9579D00E7E70E /* DuoBookUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1A0000302C00000000000001 /* DuoBook */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A0000802C00000000000001 /* Build configuration list for PBXNativeTarget "DuoBook" */;
+			buildPhases = (
+				1A0000112C00000000000001 /* Sources */,
+				1A0000102C00000000000001 /* Frameworks */,
+				1A0000122C00000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DuoBook;
+			packageProductDependencies = (
+				DB0000000000000000000011 /* FinancialCore */,
+				DB0000000000000000000021 /* DuoBookApplication */,
+				DB0000000000000000000041 /* LedgerDomain */,
+				DB0000000000000000000071 /* FinancialReporting */,
+				DB0000000000000000000031 /* DuoBookPersistence */,
+			);
+			productName = DuoBook;
+			productReference = 1A0000092C00000000000001 /* DuoBook.app */;
+			productType = "com.apple.product-type.application";
+		};
+		949E89D130C956D200E7E70E /* DuoBookTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 949E89DA30C956D200E7E70E /* Build configuration list for PBXNativeTarget "DuoBookTests" */;
+			buildPhases = (
+				949E89CE30C956D200E7E70E /* Sources */,
+				949E89CF30C956D200E7E70E /* Frameworks */,
+				949E89D030C956D200E7E70E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				949E89D730C956D200E7E70E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				949E89D330C956D200E7E70E /* DuoBookTests */,
+			);
+			name = DuoBookTests;
+			packageProductDependencies = (
+				DB0000000000000000000011 /* FinancialCore */,
+				DB0000000000000000000041 /* LedgerDomain */,
+				DB0000000000000000000021 /* DuoBookApplication */,
+				DB0000000000000000000071 /* FinancialReporting */,
+			);
+			productName = DuoBookTests;
+			productReference = 949E89D230C956D200E7E70E /* DuoBookTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		949E89E030C9579D00E7E70E /* DuoBookUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 949E89E730C9579D00E7E70E /* Build configuration list for PBXNativeTarget "DuoBookUITests" */;
+			buildPhases = (
+				949E89DD30C9579D00E7E70E /* Sources */,
+				949E89DE30C9579D00E7E70E /* Frameworks */,
+				949E89DF30C9579D00E7E70E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				949E89E630C9579D00E7E70E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				949E89E230C9579D00E7E70E /* DuoBookUITests */,
+			);
+			name = DuoBookUITests;
+			packageProductDependencies = (
+			);
+			productName = DuoBookUITests;
+			productReference = 949E89E130C9579D00E7E70E /* DuoBookUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1A0000402C00000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2730;
+				TargetAttributes = {
+					1A0000302C00000000000001 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					949E89D130C956D200E7E70E = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = 1A0000302C00000000000001;
+					};
+					949E89E030C9579D00E7E70E = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = 1A0000302C00000000000001;
+					};
+				};
+			};
+			buildConfigurationList = 1A0000702C00000000000001 /* Build configuration list for PBXProject "DuoBook" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				"zh-Hant",
+				Base,
+			);
+			mainGroup = 1A0000202C00000000000001;
+			packageReferences = (
+				DB0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/DuoBookKit" */,
+			);
+			productRefGroup = 1A0000222C00000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1A0000302C00000000000001 /* DuoBook */,
+				949E89D130C956D200E7E70E /* DuoBookTests */,
+				949E89E030C9579D00E7E70E /* DuoBookUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1A0000122C00000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A0001072C00000000000001 /* Assets.xcassets in Resources */,
+				1A0011502C00000000000001 /* PrivacyInfo.xcprivacy in Resources */,
+				1A0011512C00000000000001 /* Localizable.xcstrings in Resources */,
+				1A0011522C00000000000001 /* InfoPlist.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		949E89D030C956D200E7E70E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		949E89DF30C9579D00E7E70E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1A0000112C00000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A0001012C00000000000001 /* DuoBookApp.swift in Sources */,
+				1A0001022C00000000000001 /* Models.swift in Sources */,
+				1A0001032C00000000000001 /* AccountingStore.swift in Sources */,
+				1A0001042C00000000000001 /* ContentView.swift in Sources */,
+				1A0001052C00000000000001 /* EntrySheets.swift in Sources */,
+				1A00010A2C00000000000001 /* LedgerWorkspaceModel.swift in Sources */,
+				1A00010B2C00000000000001 /* WorkspaceInput.swift in Sources */,
+				1A00010C2C00000000000001 /* WorkspaceView.swift in Sources */,
+				1A0011412C00000000000001 /* WorkspacePlanningView.swift in Sources */,
+				1A0011422C00000000000001 /* WorkspacePlans.swift in Sources */,
+				1A0011432C00000000000001 /* WorkspaceInvestments.swift in Sources */,
+				1A0011442C00000000000001 /* WorkspaceDebts.swift in Sources */,
+				1A0011452C00000000000001 /* WorkspacePortabilityView.swift in Sources */,
+				1A0011462C00000000000001 /* WorkspaceReconciliationView.swift in Sources */,
+				1A0011312C00000000000001 /* WorkspaceFXForm.swift in Sources */,
+				1A00010D2C00000000000001 /* WorkspaceAccountsView.swift in Sources */,
+				1A00010E2C00000000000001 /* WorkspaceTransactionsView.swift in Sources */,
+				1A00010F2C00000000000001 /* WorkspaceEntryForms.swift in Sources */,
+				1A0001102C00000000000001 /* WorkspaceReportsView.swift in Sources */,
+				1A0011212C00000000000001 /* LedgerAccess.swift in Sources */,
+				1A0011222C00000000000001 /* PrivacyCover.swift in Sources */,
+				1A0011532C00000000000001 /* PrototypeMigration.swift in Sources */,
+				1A0011232C00000000000001 /* LedgerDataSettings.swift in Sources */,
+				1A0001062C00000000000001 /* Formatting.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		949E89CE30C956D200E7E70E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		949E89DD30C9579D00E7E70E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		949E89D730C956D200E7E70E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1A0000302C00000000000001 /* DuoBook */;
+			targetProxy = 949E89D630C956D200E7E70E /* PBXContainerItemProxy */;
+		};
+		949E89E630C9579D00E7E70E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1A0000302C00000000000001 /* DuoBook */;
+			targetProxy = 949E89E530C9579D00E7E70E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1A0000902C00000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = C7RD25LU49;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		1A0000912C00000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = C7RD25LU49;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		1A0000922C00000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = DuoBook/DuoBook.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DuoBook/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DuoBook;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.evanslo.PersonalAccounting;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		1A0000932C00000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = DuoBook/DuoBook.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DuoBook/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DuoBook;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.evanslo.PersonalAccounting;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		949E89D830C956D200E7E70E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = oaforce.com.PersonalAccountingTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DuoBook.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DuoBook";
+			};
+			name = Debug;
+		};
+		949E89D930C956D200E7E70E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = oaforce.com.PersonalAccountingTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DuoBook.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DuoBook";
+			};
+			name = Release;
+		};
+		949E89E830C9579D00E7E70E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = oaforce.com.PersonalAccountingUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = DuoBook;
+			};
+			name = Debug;
+		};
+		949E89E930C9579D00E7E70E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = oaforce.com.PersonalAccountingUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = DuoBook;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1A0000702C00000000000001 /* Build configuration list for PBXProject "DuoBook" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A0000902C00000000000001 /* Debug */,
+				1A0000912C00000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1A0000802C00000000000001 /* Build configuration list for PBXNativeTarget "DuoBook" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A0000922C00000000000001 /* Debug */,
+				1A0000932C00000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		949E89DA30C956D200E7E70E /* Build configuration list for PBXNativeTarget "DuoBookTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				949E89D830C956D200E7E70E /* Debug */,
+				949E89D930C956D200E7E70E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		949E89E730C9579D00E7E70E /* Build configuration list for PBXNativeTarget "DuoBookUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				949E89E830C9579D00E7E70E /* Debug */,
+				949E89E930C9579D00E7E70E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		DB0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/DuoBookKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/DuoBookKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		DB0000000000000000000011 /* FinancialCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DB0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/DuoBookKit" */;
+			productName = FinancialCore;
+		};
+		DB0000000000000000000021 /* DuoBookApplication */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DB0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/DuoBookKit" */;
+			productName = DuoBookApplication;
+		};
+		DB0000000000000000000031 /* DuoBookPersistence */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DB0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/DuoBookKit" */;
+			productName = DuoBookPersistence;
+		};
+		DB0000000000000000000041 /* LedgerDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DB0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/DuoBookKit" */;
+			productName = LedgerDomain;
+		};
+		DB0000000000000000000071 /* FinancialReporting */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DB0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/DuoBookKit" */;
+			productName = FinancialReporting;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 1A0000402C00000000000001 /* Project object */;
+}
